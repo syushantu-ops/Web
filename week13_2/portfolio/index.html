@@ -1,0 +1,432 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sushant Neupane's personal portfolio website.">
+<title>Portfolio | Sushant Neupane</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080d14;
+  --panel: #111c29;
+  --panel2: #172536;
+  --line: #2b3b4e;
+  --text: #edf4fb;
+  --muted: #9aabba;
+  --accent: #b6f36b;
+  --cyan: #71d9ce;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #1b3040, transparent 38%), var(--bg);
+  color: var(--text);
+  font: 15px/1.7 Arial, sans-serif;
+}
+.wrap { width: min(950px, 92%); margin: auto; }
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.brand {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-decoration: none;
+}
+.brand span { color: var(--accent); }
+.status {
+  color: var(--cyan);
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+button {
+  background: #142235;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 9px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font: 13px Arial, sans-serif;
+  transition: .2s;
+}
+button:hover, button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #1b2c3c;
+}
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+main {
+  padding: 58px 0;
+  min-height: 560px;
+}
+.eyebrow {
+  color: var(--accent);
+  font: 11px monospace;
+  letter-spacing: 2px;
+}
+h1 {
+  max-width: 780px;
+  font-size: clamp(39px, 7vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 15px 0 20px;
+}
+h2 { font-size: 22px; margin: 0 0 12px; }
+p { color: var(--muted); }
+.intro {
+  max-width: 680px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.card {
+  background: linear-gradient(145deg, var(--panel), #0e1722);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 25px;
+  margin: 22px 0;
+}
+.card p { margin: 8px 0; }
+.tag {
+  color: var(--cyan);
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 25px;
+}
+.avatar {
+  width: 115px;
+  height: 115px;
+  border: 1px solid #58717c;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1d3843, #101c2a);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 35px;
+  font-weight: 700;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+.skill {
+  padding: 7px 12px;
+  border: 1px solid #40566b;
+  border-radius: 30px;
+  color: var(--cyan);
+  font: 11px monospace;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.project {
+  background: #0b1420;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 19px;
+}
+.project h3 { margin: 8px 0; font-size: 17px; }
+.project p { font-size: 13px; }
+.project a {
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+.project a:hover { text-decoration: underline; }
+.info-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.info-row:last-child { border-bottom: 0; }
+.info-label {
+  color: var(--cyan);
+  font: 11px monospace;
+}
+.info-value { color: var(--text); }
+.contact-link {
+  display: inline-block;
+  margin: 7px 7px 0 0;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+}
+.contact-link:hover { border-color: var(--accent); }
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+  font: 11px monospace;
+}
+footer span:last-child { color: var(--cyan); }
+@media(max-width:650px) {
+  header { align-items: flex-start; flex-direction: column; }
+  main { padding: 40px 0; }
+  h1 { letter-spacing: -1px; }
+  .hero-card { grid-template-columns: 1fr; }
+  .avatar { width: 85px; height: 85px; font-size: 28px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .info-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="#/home">SUSHANT<span>.</span></a>
+  <div class="status">COMPUTER ENGINEERING STUDENT</div>
+</header>
+
+<nav class="nav" aria-label="Portfolio navigation">
+  <button data-page="home">Home</button>
+  <button data-page="about">About</button>
+  <button data-page="projects">Projects</button>
+  <button data-page="resume">Resume</button>
+  <button data-page="contact">Contact</button>
+</nav>
+
+<main id="page" aria-live="polite"></main>
+
+<footer>
+  <span>© 2026 SUSHANT NEUPANE</span>
+  <span>DESIGNED & BUILT WITH HTML, CSS AND JAVASCRIPT</span>
+</footer>
+
+</div>
+
+<script>
+const pages = {
+  home: {
+    label: "WELCOME TO MY PORTFOLIO",
+    title: "Building ideas into digital experiences.",
+    body: "I am Sushant Neupane, a Computer Engineering student at Gachon University, South Korea. I enjoy programming, exploring new technologies and creating useful digital experiences.",
+    extra: "I am continuously learning and improving my development skills through academic assignments, personal projects and practical experimentation."
+  },
+  about: {
+    label: "ABOUT ME",
+    title: "Curious by nature. Developer in progress.",
+    body: "I am from Nepal and currently pursuing Computer Engineering at Gachon University in South Korea. I am interested in understanding how technology works and using it to solve real-world problems.",
+    extra: "My interests include web development, software engineering, databases, programming and exploring emerging technologies. I enjoy learning by building projects and experimenting with new ideas."
+  },
+  projects: {
+    label: "SELECTED WORK",
+    title: "Projects & practice.",
+    body: "A collection of academic assignments and practical projects that represent my progress as a developer.",
+    extra: "Each project gives me an opportunity to experiment, solve problems and improve my technical skills."
+  },
+  resume: {
+    label: "EDUCATION & SKILLS",
+    title: "Learning through building.",
+    body: "I am currently studying Computer Engineering at Gachon University. My academic journey is helping me develop a strong foundation in programming and computing.",
+    extra: "I continue to expand my knowledge through coursework, practical assignments and independent learning."
+  },
+  contact: {
+    label: "GET IN TOUCH",
+    title: "Let's connect and create.",
+    body: "I am open to connecting with fellow students, developers and people interested in technology. I welcome opportunities to learn, collaborate and work on meaningful projects.",
+    extra: "Feel free to explore my GitHub profile and view my programming work."
+  }
+};
+
+function projectContent() {
+  return `
+    <div class="project-grid">
+      <article class="project">
+        <div class="tag">01 · WEB DEVELOPMENT</div>
+        <h3>Personal Portfolio</h3>
+        <p>A responsive portfolio website built to present my background, skills and development projects.</p>
+        <a href="https://github.com/syushantu-ops/Web" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+      </article>
+      <article class="project">
+        <div class="tag">02 · DATABASE SYSTEMS</div>
+        <h3>E-commerce Management</h3>
+        <p>A database-focused academic project exploring data organization and application management.</p>
+        <span class="skill">MongoDB</span>
+        <span class="skill">NoSQL</span>
+      </article>
+      <article class="project">
+        <div class="tag">03 · TEAM PROJECT</div>
+        <h3>Gaze</h3>
+        <p>A team-based messaging application developed as part of collaborative project work.</p>
+        <span class="skill">Team Project</span>
+      </article>
+      <article class="project">
+        <div class="tag">04 · PRACTICE</div>
+        <h3>Web Programming Exercises</h3>
+        <p>A collection of exercises covering HTML, CSS, JavaScript, React concepts and interactive interfaces.</p>
+        <a href="https://github.com/syushantu-ops/Web" target="_blank" rel="noopener noreferrer">Explore Repository ↗</a>
+      </article>
+    </div>
+  `;
+}
+
+function render(key, updateHistory = true) {
+  const page = pages[key] || pages.home;
+
+  let content = `
+    <div class="eyebrow">${page.label}</div>
+    <h1>${page.title}</h1>
+    <p class="intro">${page.body}</p>
+    <section class="card">
+      <div class="tag">A LITTLE MORE ABOUT ME</div>
+      <p>${page.extra}</p>
+    </section>
+  `;
+
+  if (key === "home") {
+    content = `
+      <div class="eyebrow">${page.label}</div>
+      <section class="card hero-card">
+        <div>
+          <div class="tag">HELLO, I'M SUSHANT NEUPANE</div>
+          <h1>${page.title}</h1>
+          <p class="intro">${page.body}</p>
+          <p>${page.extra}</p>
+        </div>
+        <div class="avatar" aria-label="Sushant initials">SN</div>
+      </section>
+      <div class="tag">CURRENTLY EXPLORING</div>
+      <div class="skills">
+        <span class="skill">WEB DEVELOPMENT</span>
+        <span class="skill">PROGRAMMING</span>
+        <span class="skill">DATABASES</span>
+        <span class="skill">SOFTWARE ENGINEERING</span>
+      </div>
+    `;
+  }
+
+  if (key === "about") {
+    content += `
+      <section class="card">
+        <div class="tag">MY INTERESTS</div>
+        <h2>What I enjoy learning</h2>
+        <div class="skills">
+          <span class="skill">Web Development</span>
+          <span class="skill">Artificial Intelligence</span>
+          <span class="skill">Software Engineering</span>
+          <span class="skill">Database Systems</span>
+          <span class="skill">Problem Solving</span>
+          <span class="skill">New Technologies</span>
+        </div>
+      </section>
+    `;
+  }
+
+  if (key === "projects") {
+    content += projectContent();
+  }
+
+  if (key === "resume") {
+    content += `
+      <section class="card">
+        <div class="tag">EDUCATION</div>
+        <h2>Academic Background</h2>
+        <div class="info-row">
+          <div class="info-label">UNIVERSITY</div>
+          <div class="info-value">Gachon University</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">PROGRAM</div>
+          <div class="info-value">Computer Engineering</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">LOCATION</div>
+          <div class="info-value">South Korea</div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="tag">TECHNICAL SKILLS</div>
+        <h2>Tools & Technologies</h2>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">Python</span>
+          <span class="skill">React</span>
+          <span class="skill">SQL</span>
+          <span class="skill">MongoDB</span>
+          <span class="skill">Git</span>
+          <span class="skill">GitHub</span>
+        </div>
+      </section>
+    `;
+  }
+
+  if (key === "contact") {
+    content += `
+      <section class="card">
+        <div class="tag">ONLINE PRESENCE</div>
+        <h2>Find me online</h2>
+        <p>Explore my repositories and follow my progress as I continue learning and building.</p>
+        <a class="contact-link" href="https://github.com/syushantu-ops/Web" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        <a class="contact-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </section>
+    `;
+  }
+
+  document.getElementById("page").innerHTML = content;
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === key);
+    button.setAttribute("aria-current", button.dataset.page === key ? "page" : "false");
+  });
+
+  document.title = (key.charAt(0).toUpperCase() + key.slice(1)) + " | Sushant Neupane";
+
+  if (updateHistory) {
+    history.pushState({ page: key }, "", "#/" + key);
+  }
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => render(button.dataset.page));
+});
+
+window.addEventListener("popstate", () => {
+  const key = location.hash.replace("#/", "") || "home";
+  render(key, false);
+});
+
+const initialPage = location.hash.replace("#/", "") || "home";
+render(initialPage, false);
+</script>
+</body>
+</html>
