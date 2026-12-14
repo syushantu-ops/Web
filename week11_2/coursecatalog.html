@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Course Catalog</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f5ef;
+      color: #263b32;
+      padding: 35px 20px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .header {
+      background: #294638;
+      color: #f5f5e9;
+      padding: 38px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "✦";
+      position: absolute;
+      right: 45px;
+      top: 10px;
+      font-size: 110px;
+      color: rgba(255,255,255,0.08);
+    }
+
+    .header .tag {
+      color: #c4d5a5;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      color: #d0d9ce;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .summary-card {
+      background: #fffef9;
+      padding: 23px;
+      border-radius: 13px;
+      border: 1px solid #e4e8dc;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 30px;
+      color: #426d50;
+      margin-bottom: 7px;
+    }
+
+    .summary-card span {
+      color: #858d81;
+      font-size: 13px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 16px;
+      border: 1px solid #dce2d5;
+      background: #fffef9;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      color: #263b32;
+    }
+
+    input:focus {
+      border-color: #648b6b;
+      box-shadow: 0 0 0 3px rgba(100,139,107,0.12);
+    }
+
+    button {
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+      font-size: 13px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter button {
+      background: #e6e9df;
+      color: #596c5d;
+    }
+
+    .filter button.active {
+      background: #426d50;
+      color: white;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .course-card {
+      background: #fffef9;
+      border: 1px solid #e5e9df;
+      border-radius: 14px;
+      padding: 25px;
+      transition: 0.25s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(38,59,50,0.08);
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .course-label {
+      font-size: 12px;
+      color: #879084;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .required {
+      background: #f5e4d9;
+      color: #a65b38;
+    }
+
+    .elective {
+      background: #e4ebdc;
+      color: #54734e;
+    }
+
+    .course-card h3 {
+      margin: 22px 0 10px;
+      color: #294638;
+      font-size: 20px;
+    }
+
+    .instructor {
+      color: #858d81;
+      font-size: 13px;
+    }
+
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 25px;
+      padding-top: 17px;
+      border-top: 1px solid #e9ece4;
+      gap: 10px;
+    }
+
+    .credits {
+      color: #526c56;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .select-btn {
+      background: #426d50;
+      color: white;
+    }
+
+    .select-btn.selected {
+      background: #dcebdc;
+      color: #426d50;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: #fffef9;
+      border-radius: 12px;
+      padding: 40px;
+      color: #929b8e;
+      border: 1px dashed #cbd5c6;
+    }
+
+    .selected-section {
+      margin-top: 32px;
+      background: #fffef9;
+      padding: 27px;
+      border-radius: 14px;
+      border: 1px solid #e5e9df;
+    }
+
+    .selected-section h2 {
+      color: #294638;
+      margin-bottom: 20px;
+      font-size: 21px;
+    }
+
+    .selected-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #edf0e9;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .remove-btn {
+      background: #f5e3df;
+      color: #a64e43;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .total {
+      margin-top: 22px;
+      text-align: right;
+      font-size: 19px;
+      font-weight: bold;
+      color: #426d50;
+    }
+
+    .clear-btn {
+      background: #e6e9df;
+      color: #536b57;
+      margin-top: 18px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12px;
+      color: #929b8e;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .header {
+        padding: 27px 22px;
+      }
+
+      .header h1 {
+        font-size: 27px;
+      }
+
+      .summary {
+        gap: 8px;
+      }
+
+      .summary-card {
+        padding: 14px 10px;
+      }
+
+      .summary-card strong {
+        font-size: 22px;
+      }
+
+      .summary-card span {
+        font-size: 11px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        flex-direction: column;
+      }
+
+      .filter {
+        justify-content: flex-start;
+      }
+
+      .selected-section {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const courses = [
+      {
+        id: 1,
+        title: 'Web Programming',
+        instructor: 'Dr. Toshpulatov',
+        credits: 3,
+        required: true
+      },
+      {
+        id: 2,
+        title: 'Database Systems',
+        instructor: 'Dr. Kim',
+        credits: 3,
+        required: true
+      },
+      {
+        id: 3,
+        title: 'Mobile App Dev',
+        instructor: 'Dr. Lee',
+        credits: 2,
+        required: false
+      }
+    ];
+
+    function CourseCard({
+      title,
+      instructor,
+      credits,
+      required,
+      isSelected,
+      onSelect
+    }) {
+      return (
+        <div className="course-card">
+
+          <div className="course-top">
+            <span className="course-label">Course / 0{credits}</span>
+
+            <span className={`badge ${
+              required ? "required" : "elective"
+            }`}>
+              {required ? "필수" : "선택"}
+            </span>
+          </div>
+
+          <h3>{title}</h3>
+
+          <p className="instructor">
+            Instructor: {instructor}
+          </p>
+
+          <div className="course-footer">
+            <span className="credits">
+              {credits} Credits
+            </span>
+
+            <button
+              className={`select-btn ${isSelected ? "selected" : ""}`}
+              onClick={onSelect}
+            >
+              {isSelected ? "✓ Selected" : "+ Select"}
+            </button>
+          </div>
+
+        </div>
+      );
+    }
+
+    function CourseCatalog() {
+      const [search, setSearch] = useState("");
+      const [filter, setFilter] = useState("All");
+      const [selected, setSelected] = useState([]);
+
+      function toggleCourse(id) {
+        setSelected(prev =>
+          prev.includes(id)
+            ? prev.filter(item => item !== id)
+            : [...prev, id]
+        );
+      }
+
+      const filteredCourses = courses.filter(course => {
+        const matchesSearch =
+          course.title.toLowerCase().includes(search.toLowerCase()) ||
+          course.instructor.toLowerCase().includes(search.toLowerCase());
+
+        const matchesFilter =
+          filter === "All" ||
+          (filter === "Required" && course.required) ||
+          (filter === "Elective" && !course.required);
+
+        return matchesSearch && matchesFilter;
+      });
+
+      const selectedCourses = courses.filter(course =>
+        selected.includes(course.id)
+      );
+
+      const totalCredits = selectedCourses.reduce(
+        (total, course) => total + course.credits,
+        0
+      );
+
+      const requiredCount = courses.filter(
+        course => course.required
+      ).length;
+
+      return (
+        <div className="container">
+
+          <div className="header">
+            <div className="tag">Academic Portal / 2026</div>
+            <h1>University Courses</h1>
+            <p>
+              Discover your next learning opportunity.
+              Build your semester, one course at a time.
+            </p>
+          </div>
+
+          <div className="summary">
+
+            <div className="summary-card">
+              <strong>{courses.length}</strong>
+              <span>Available Courses</span>
+            </div>
+
+            <div className="summary-card">
+              <strong>{requiredCount}</strong>
+              <span>Required Courses</span>
+            </div>
+
+            <div className="summary-card">
+              <strong>{totalCredits}</strong>
+              <span>Selected Credits</span>
+            </div>
+
+          </div>
+
+          <h2 className="section-heading">Explore Courses</h2>
+
+          <div className="toolbar">
+
+            <input
+              type="text"
+              placeholder="Search by course or instructor..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+            />
+
+            <div className="filter">
+              {["All", "Required", "Elective"].map(item => (
+                <button
+                  key={item}
+                  className={filter === item ? "active" : ""}
+                  onClick={() => setFilter(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+          </div>
+
+          <div className="course-grid">
+
+            {filteredCourses.length === 0 ? (
+              <div className="empty">
+                No courses found. Try another search.
+              </div>
+            ) : (
+              filteredCourses.map(course => (
+                <CourseCard
+                  key={course.id}
+                  title={course.title}
+                  instructor={course.instructor}
+                  credits={course.credits}
+                  required={course.required}
+                  isSelected={selected.includes(course.id)}
+                  onSelect={() => toggleCourse(course.id)}
+                />
+              ))
+            )}
+
+          </div>
+
+          <div className="selected-section">
+
+            <h2>My Selected Courses</h2>
+
+            {selectedCourses.length === 0 ? (
+              <p style={{ color: "#929b8e" }}>
+                You haven't selected any courses yet.
+              </p>
+            ) : (
+              selectedCourses.map(course => (
+                <div className="selected-item" key={course.id}>
+                  <span>
+                    {course.title} ({course.credits} credits)
+                  </span>
+
+                  <button
+                    className="remove-btn"
+                    onClick={() => toggleCourse(course.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))
+            )}
+
+            <div className="total">
+              Total Credits: {totalCredits}
+            </div>
+
+            <button
+              className="clear-btn"
+              onClick={() => setSelected([])}
+            >
+              Clear Selection
+            </button>
+
+          </div>
+
+          <div className="footer">
+            UNIVERSITY COURSE CATALOG · REACT 18
+          </div>
+
+        </div>
+      );
+    }
+
+    function App() {
+      return <CourseCatalog />;
+    }
+
+    ReactDOM.createRoot(
+      document.getElementById("root")
+    ).render(<App />);
+  </script>
+</body>
+</html>
