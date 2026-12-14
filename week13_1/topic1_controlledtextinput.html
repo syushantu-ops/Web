@@ -1,0 +1,271 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 1 | Controlled Text Inputs</title>
+<style>
+:root{
+--bg:#0d1722;
+--panel:#152434;
+--panel2:#1b2d3e;
+--ink:#edf5f7;
+--muted:#9aadb9;
+--accent:#38c6b0;
+--line:#293d4d;
+--danger:#ff7777;
+--success:#65d6a5;
+}
+*{box-sizing:border-box}
+body{
+max-width:900px;
+margin:0 auto;
+padding:85px 24px 45px;
+color:var(--ink);
+background:var(--bg);
+font:15px/1.7 Inter,system-ui,Arial,sans-serif;
+}
+.back-button{
+position:fixed;top:18px;left:20px;
+padding:9px 15px;border:1px solid var(--line);
+border-radius:8px;background:var(--panel2);
+color:var(--ink);font-weight:700;
+text-decoration:none;font-size:12px;
+}
+.back-button:hover{border-color:var(--accent);color:var(--accent)}
+.eyebrow{
+color:var(--accent);font-size:11px;
+font-weight:900;letter-spacing:2px;
+text-transform:uppercase;margin:0 0 10px
+}
+h1{
+margin:0;font-size:clamp(34px,6vw,48px);
+line-height:1.15;letter-spacing:-1.5px
+}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:16px;margin:22px 0 10px}
+.lead{max-width:760px;color:var(--muted);margin:13px 0 25px}
+.panel{
+margin:18px 0;padding:24px;
+border:1px solid var(--line);
+border-radius:13px;background:var(--panel);
+box-shadow:0 12px 30px rgba(0,0,0,.16)
+}
+.field{margin-bottom:17px}
+label{display:block;margin-bottom:6px;font-weight:700;font-size:13px}
+.control{
+display:block;width:100%;max-width:450px;
+padding:12px 14px;border:1px solid var(--line);
+border-radius:8px;background:#0d1a27;
+color:var(--ink);font:inherit;outline:none;
+}
+.control:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,198,176,.12)}
+button{
+padding:10px 17px;border:1px solid var(--accent);
+border-radius:8px;background:var(--accent);
+color:#082326;font:inherit;font-weight:800;
+cursor:pointer;transition:.2s
+}
+button:hover{background:#66ddc8}
+button.secondary{
+border-color:var(--line);background:var(--panel2);
+color:var(--ink)
+}
+button.secondary:hover{border-color:var(--accent);color:var(--accent)}
+pre{
+margin:12px 0 0;padding:17px;
+overflow-x:auto;border:1px solid var(--line);
+border-radius:9px;background:#09131e;
+color:#a7f3d0;font:13px/1.7 Consolas,monospace
+}
+pre.state{background:#0d1a27;color:#80e5d2}
+code{font-family:Consolas,monospace}
+:not(pre)>code{
+padding:2px 5px;border-radius:4px;
+background:#243b4c;color:#7ce0cc
+}
+.log-head{
+display:flex;justify-content:space-between;
+align-items:center;margin:28px 0 10px
+}
+.log-head h2{margin:0}
+.log{
+min-height:65px;max-height:210px;
+overflow:auto;padding:14px;
+border:1px solid var(--line);
+border-radius:9px;background:#08121d;
+color:#a7f3d0;font:12px/1.7 Consolas,monospace
+}
+.log:empty:before{content:"Console output will appear here...";color:#64748b}
+.note{
+margin:18px 0;padding:14px 17px;
+border-left:4px solid #e6b45e;
+border-radius:0 8px 8px 0;
+background:#302a1e;color:#f3dba9;font-size:13px
+}
+.section-label{
+display:inline-block;margin-bottom:12px;
+padding:5px 10px;border-radius:5px;
+background:#173e42;color:var(--accent);
+font-size:10px;font-weight:900;
+letter-spacing:1px;text-transform:uppercase
+}
+footer{
+margin-top:45px;padding-top:18px;
+border-top:1px solid var(--line);
+color:#8197a4;font-size:11px;text-align:center
+}
+@media(max-width:600px){
+body{padding:80px 15px 35px}
+.panel{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<a class="back-button" href="task-page.html">← Back to Week 13</a>
+
+<header>
+<p class="eyebrow">Week 13 · React Forms · Topic 01</p>
+<h1>Controlled Text Inputs</h1>
+<p class="lead">
+A controlled input takes its <code>value</code> from state and updates that state whenever the user types. This makes state the single source of truth. Try the fields below and watch the state update in real time.
+</p>
+</header>
+
+<section class="panel">
+<span class="section-label">Live Demonstration</span>
+<h2>Login Form</h2>
+
+<form id="login">
+<div class="field">
+<label for="email">Email Address</label>
+<input class="control" id="email" type="email" placeholder="Enter your email" required>
+</div>
+
+<div class="field">
+<label for="password">Password</label>
+<input class="control" id="password" type="password" placeholder="Enter your password" minlength="8">
+</div>
+
+<button type="submit">Log In →</button>
+</form>
+
+<h3>Current Application State</h3>
+<pre class="state" id="state"></pre>
+
+<div class="note">
+<strong>Concept:</strong> Every time you type, the input event updates the corresponding JavaScript state variable. The displayed state is then refreshed.
+</div>
+</section>
+
+<section>
+<div class="log-head">
+<h2>Console Output</h2>
+<button type="button" class="secondary" id="clear-log">Clear Console</button>
+</div>
+<div class="log" id="log" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+<span class="section-label">React Example</span>
+<h2>React Version</h2>
+<p class="lead">The following example demonstrates how controlled text inputs are implemented using React's <code>useState</code> hook.</p>
+
+<pre><code>import { useState } from 'react';
+
+function LoginForm() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log('Logging in with:', email, password);
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;label&gt;
+        Email
+        &lt;input
+          type="email"
+          value={email}
+          onChange={e =&gt; setEmail(e.target.value)}
+          required
+        /&gt;
+      &lt;/label&gt;
+
+      &lt;label&gt;
+        Password
+        &lt;input
+          type="password"
+          value={password}
+          onChange={e =&gt; setPassword(e.target.value)}
+          minLength={8}
+        /&gt;
+      &lt;/label&gt;
+
+      &lt;button type="submit"&gt;Log in&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default LoginForm;</code></pre>
+</section>
+
+<footer>
+Sushant Neupane · Computer Engineering · Gachon University · Week 13
+</footer>
+
+<script>
+const logEl=document.getElementById('log');
+
+function log(...args){
+console.log(...args);
+const line=document.createElement('div');
+line.textContent=args.map(a=>typeof a==='string'?a:JSON.stringify(a)).join(' ');
+logEl.append(line);
+logEl.scrollTop=logEl.scrollHeight;
+}
+
+let email='';
+let password='';
+
+const emailInput=document.getElementById('email');
+const passwordInput=document.getElementById('password');
+const stateEl=document.getElementById('state');
+
+function render(){
+if(emailInput.value!==email)emailInput.value=email;
+if(passwordInput.value!==password)passwordInput.value=password;
+
+stateEl.textContent=
+`email    = ${JSON.stringify(email)}
+password = ${JSON.stringify('•'.repeat(password.length))} (${password.length} characters)`;
+}
+
+emailInput.addEventListener('input',e=>{
+email=e.target.value;
+render();
+});
+
+passwordInput.addEventListener('input',e=>{
+password=e.target.value;
+render();
+});
+
+document.getElementById('login').addEventListener('submit',e=>{
+e.preventDefault();
+log('Login form submitted for:',email);
+});
+
+document.getElementById('clear-log').addEventListener('click',()=>{
+logEl.textContent='';
+});
+
+render();
+</script>
+
+</body>
+</html>
