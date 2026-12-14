@@ -1,0 +1,345 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 13 React Forms topics and exercises by Sushant Neupane.">
+<title>Week 13 | React Forms Task Page</title>
+<style>
+:root{
+--bg:#0d1722;
+--panel:#152434;
+--panel2:#1b2d3e;
+--ink:#edf5f7;
+--muted:#9aadb9;
+--accent:#38c6b0;
+--accent2:#173e42;
+--line:#293d4d;
+--shadow:0 12px 30px rgba(0,0,0,.18)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.65 Inter,system-ui,Arial,sans-serif
+}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #e8b66c;outline-offset:4px}
+.skip-link{
+position:absolute;left:-9999px;top:10px;
+background:#fff;color:#111;padding:10px;z-index:10
+}
+.skip-link:focus{left:10px}
+.back-button{
+position:fixed;right:24px;top:20px;z-index:5;
+border:1px solid var(--line);border-radius:9px;
+background:#1b3041;color:var(--ink);
+padding:9px 16px;font-weight:800;cursor:pointer;
+transition:.2s
+}
+.back-button:hover{background:var(--accent);color:#071b20}
+.site-header{
+position:relative;overflow:hidden;
+background:linear-gradient(120deg,#102432,#153c46 65%,#12534f);
+border-bottom:1px solid #31515b
+}
+.site-header:after{
+content:"13";
+position:absolute;right:8%;top:-75px;
+font-size:340px;font-weight:900;
+line-height:1;color:rgba(255,255,255,.035);
+pointer-events:none
+}
+.header-inner{
+position:relative;z-index:1;
+max-width:1120px;margin:auto;
+padding:65px 26px 40px
+}
+.eyebrow{
+margin:0 0 13px;color:var(--accent);
+font-size:11px;font-weight:900;
+letter-spacing:2px;text-transform:uppercase
+}
+h1{
+margin:0;font-size:clamp(38px,6vw,65px);
+line-height:1.08;letter-spacing:-2px
+}
+.intro{
+max-width:760px;margin:18px 0 27px;
+color:#c0d1d7;font-size:15px
+}
+.page-nav{display:flex;flex-wrap:wrap;gap:9px}
+.page-nav a{
+padding:8px 13px;border:1px solid #49616b;
+border-radius:8px;color:#e3f1f1;
+text-decoration:none;font-size:12px;
+transition:.2s
+}
+.page-nav a:hover,.page-nav a[aria-current=page]{
+background:var(--accent);border-color:var(--accent);
+color:#092326
+}
+main{
+max-width:1120px;margin:auto;
+padding:42px 26px 70px
+}
+.resource-panel{
+padding:25px;border:1px solid var(--line);
+border-radius:15px;background:var(--panel);
+box-shadow:var(--shadow)
+}
+h2{
+margin:0 0 5px;color:var(--ink);
+font-size:26px;letter-spacing:-.6px
+}
+.resource-panel>p,.section-lead p{
+margin:0 0 20px;color:var(--muted);font-size:13px
+}
+.lab-grid{
+display:grid;gap:17px;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr))
+}
+.lab-card{
+display:flex;flex-direction:column;min-width:0;
+padding:21px;border:1px solid var(--line);
+border-top:3px solid var(--accent);
+border-radius:11px;background:var(--panel2);
+transition:transform .2s,border-color .2s,box-shadow .2s
+}
+.lab-card:hover{
+transform:translateY(-4px);
+border-color:var(--accent);
+box-shadow:0 10px 25px rgba(0,0,0,.2)
+}
+.lab-card h3{
+margin:0 0 8px;color:#e7f5f4;
+font-size:16px;line-height:1.4
+}
+.lab-card p{margin:0;color:var(--muted);font-size:13px}
+.lab-card .file-link{margin-top:auto;padding-top:17px}
+.file-link a{
+display:inline-flex;align-items:center;gap:7px;
+font-size:12px;font-weight:900;text-decoration:none
+}
+.file-link a:after{content:"→";font-size:16px;transition:transform .2s}
+.file-link a:hover{text-decoration:underline}
+.file-link a:hover:after{transform:translateX(4px)}
+.section-lead{
+display:flex;justify-content:space-between;
+align-items:end;gap:16px;margin:46px 0 17px
+}
+.section-lead h2{margin:0}
+.section-lead p{margin:4px 0 0}
+.legend{
+padding:6px 12px;border:1px solid #286b63;
+border-radius:20px;background:#123b3a;
+color:#72e0c9;font-size:10px;
+font-weight:900;letter-spacing:1px;text-transform:uppercase
+}
+.week{
+margin:0 0 16px;border:1px solid var(--line);
+border-radius:14px;background:var(--panel);
+box-shadow:var(--shadow);overflow:hidden
+}
+.week summary{
+display:flex;align-items:center;gap:14px;
+padding:18px 21px;cursor:pointer;list-style:none
+}
+.week summary::-webkit-details-marker{display:none}
+.week summary:after{
+content:"＋";margin-left:auto;color:var(--accent);
+font-size:21px;font-weight:700
+}
+.week[open] summary:after{content:"−"}
+.week-number{
+display:grid;place-items:center;
+width:40px;height:40px;flex-shrink:0;
+border-radius:10px;background:var(--accent2);
+color:var(--accent);font-weight:900
+}
+.week-title h3{margin:0;color:var(--ink);font-size:17px}
+.week-title p{margin:1px 0 0;color:var(--muted);font-size:11px}
+.sessions{padding:0 21px 21px}
+.sessions .lab-card{background:#192b3b}
+footer{
+padding:24px;text-align:center;
+background:#0a131d;border-top:1px solid var(--line);
+color:#8197a4;font-size:11px
+}
+@media(max-width:620px){
+.header-inner{padding:60px 18px 30px}
+.back-button{right:12px;top:12px}
+main{padding:28px 16px 50px}
+.resource-panel{padding:17px}
+.section-lead{align-items:start;flex-direction:column}
+.week summary{padding:15px}
+.sessions{padding:0 13px 15px}
+.site-header:after{right:-30px;font-size:250px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<button class="back-button" type="button" onclick="history.back()">← Back</button>
+
+<header class="site-header">
+<div class="header-inner">
+<p class="eyebrow">Sushant Neupane · Web Programming · Gachon University</p>
+<h1>Week 13<br>React Forms</h1>
+<p class="intro">
+Explore React form concepts through practical topics and interactive exercises.
+Learn about controlled inputs, textareas, checkboxes, radio buttons,
+form handlers, and validation through hands-on activities.
+</p>
+<nav class="page-nav" aria-label="Course navigation">
+<a href="../index.html">Portfolio Home</a>
+<a href="../week12_2/index.html">Week 12 · React Effects</a>
+<a href="index.html" aria-current="page">Week 13 · Task Page</a>
+</nav>
+</div>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<section class="resource-panel" aria-labelledby="topics-title">
+<h2 id="topics-title">Learning Topics</h2>
+<p>Explore the five core concepts of React Forms. Each topic opens as a separate HTML page.</p>
+<div class="lab-grid" id="topic-list"></div>
+</section>
+
+<div class="section-lead">
+<div>
+<h2>Exercises & Assignments</h2>
+<p>Practice what you have learned with these interactive activities.</p>
+</div>
+<div class="legend">Interactive Activities</div>
+</div>
+
+<section class="week-list session-list" id="session-list" aria-label="Week 13 exercise sessions"></section>
+
+</main>
+
+<footer>
+Sushant Neupane · Computer Engineering · Gachon University · 2026
+</footer>
+
+<script>
+const weekFiles={
+topics:[
+{
+id:"topic-controlled-inputs",
+title:"Topic 1 · Controlled Text Inputs",
+description:"Understand how value and onChange keep React state as the single source of truth.",
+href:"topic_01_controlled_text_inputs.html"
+},
+{
+id:"topic-select-textarea",
+title:"Topic 2 · Select and Textarea",
+description:"Learn to control select elements and textareas using React state.",
+href:"topic_02_select_and_textarea.html"
+},
+{
+id:"topic-checkboxes-radios",
+title:"Topic 3 · Checkboxes and Radio Buttons",
+description:"Explore boolean, array, and string state for different choice inputs.",
+href:"topic_03_checkboxes_and_radio_buttons.html"
+},
+{
+id:"topic-one-handler",
+title:"Topic 4 · Multiple Inputs, One Handler",
+description:"Manage multiple form fields using one state object and a shared event handler.",
+href:"topic_04_multiple_inputs_one_handler.html"
+},
+{
+id:"topic-validation",
+title:"Topic 5 · Form Validation",
+description:"Validate form fields, display error messages, and update errors as users type.",
+href:"topic_05_form_validation.html"
+}
+],
+sessions:[
+{
+name:"Session 1",
+files:[
+{
+id:"bio",
+title:"Exercise 1 · Bio Field",
+description:"Build a controlled textarea with a 200-character limit and live character counter.",
+href:"exercise_01_bio_field.html"
+},
+{
+id:"contact",
+title:"Exercise 2 · Contact Form",
+description:"Create a form with required fields, validation errors, a thank-you message, and reset functionality.",
+href:"exercise_02_contact_form.html"
+},
+{
+id:"skills",
+title:"Exercise 3 · Skill Picker",
+description:"Select from six programming skills with a live counter and a warning when more than three are selected.",
+href:"exercise_03_skill_picker.html"
+},
+{
+id:"wizard",
+title:"Challenge · Multi-Step Registration Wizard",
+description:"Create a three-step registration form with validation, progress tracking, and shared state.",
+href:"challenge_01_multi_step_registration.html"
+},
+{
+id:"feedback",
+title:"Homework · Course Feedback Form",
+description:"Submit course feedback with student information, an eight-digit ID, star rating, topics, and comments.",
+href:"homework_01_course_feedback_form.html"
+},
+{
+id:"portfolio",
+title:"Portfolio Website Changes",
+description:"Apply React form concepts to a practical portfolio contact form.",
+href:"portfolio-website-changes.html"
+}
+]
+}
+]
+};
+
+const fileCard=file=>`
+<article class="lab-card" id="${file.id}">
+<h3>${file.title}</h3>
+<p>${file.description}</p>
+<p class="file-link"><a href="${encodeURI(file.href)}">Open Activity</a></p>
+</article>
+`;
+
+document.getElementById("topic-list").innerHTML=
+weekFiles.topics.map(fileCard).join("");
+
+document.getElementById("session-list").innerHTML=
+weekFiles.sessions.map((session,index)=>`
+<details id="session-${index+1}" class="week session-details" open>
+<summary>
+<span class="week-number">${index+1}</span>
+<span class="week-title">
+<h3>${session.name}</h3>
+<p>${session.files.length} activities · React Forms</p>
+</span>
+</summary>
+<div class="sessions">
+<div class="lab-grid">
+${session.files.map(fileCard).join("")}
+</div>
+</div>
+</details>
+`).join("");
+</script>
+
+</body>
+</html>
