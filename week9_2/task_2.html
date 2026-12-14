@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Week 9.2 Task 1: performance improvements made to the Web Programming portfolio.">
+  <meta name="theme-color" content="#102b4e">
+  <title>Week 9.2 · Task 1 | Performance Optimization</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#17283d;font:16px/1.65 Arial,Helvetica,sans-serif}
+    header{background:linear-gradient(115deg,#102b4e,#24588b);color:#fff;padding:54px 24px}
+    .wrap{max-width:900px;margin:auto}.tag{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#c6dcf3;text-transform:uppercase}
+    h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:12px 0}.lead{max-width:680px;color:#d4e2f1}
+    main{max-width:900px;margin:32px auto;padding:0 24px 60px}.panel{background:#fff;border:1px solid #e1e8f0;border-radius:14px;padding:24px;margin:18px 0}
+    h2{font-size:21px;color:#102b4e;margin:0 0 12px}.item{padding:12px 0;border-bottom:1px solid #edf1f5}.item:last-child{border:0}
+    .label{font-weight:700;color:#183d68}.note{color:#526276;font-size:14px}
+    a{color:#245f9c;font-weight:700}a:focus-visible{outline:3px solid #145da0;outline-offset:3px}
+    .back{display:inline-block;background:#fff;color:#102b4e;padding:11px 16px;border-radius:8px;text-decoration:none;margin-top:16px}
+    .comparison{border:1px solid #e8edf3;border-radius:10px;overflow:hidden;margin-top:14px}
+    .compare-row{display:grid;grid-template-columns:180px 1fr;gap:14px;padding:14px;border-bottom:1px solid #edf1f5}
+    .compare-row:last-child{border:0}.compare-label,.insight-title{font-weight:700;color:#183d68}
+    .insight{padding:13px 0;border-bottom:1px solid #edf1f5}.insight:last-of-type{border:0}
+    .insight p{margin:5px 0 0;color:#526276}
+    @media(max-width:600px){.compare-row{grid-template-columns:1fr;gap:4px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><div class="tag">Week 9.2 · Task 1</div><h1>Website Performance Optimization</h1><p class="lead">I improved the Web Programming Portfolio by reducing unnecessary rendering and making its assignment search more efficient, while keeping the original design and content.</p><a class="back" href="../index.html">← Back to portfolio</a></div></header>
+  <main>
+    <section class="panel"><h2>Performance improvements made</h2>
+      <div class="item"><div class="label">1. Reduced external requests</div><div class="note">Removed third-party Google Fonts loading and used system fonts, reducing render-blocking and network dependencies.</div></div>
+      <div class="item"><div class="label">2. Faster off-screen rendering</div><div class="note">Applied content-visibility to week cards so content outside the initial viewport can be skipped until needed.</div></div>
+      <div class="item"><div class="label">3. Lighter visual rendering</div><div class="note">Reduced card shadows and kept hover transitions focused on simple color changes to limit paint work.</div></div>
+      <div class="item"><div class="label">4. More efficient assignment search</div><div class="note">Cached assignment text once and skipped repeated filtering when the normalized search query has not changed.</div></div>
+    </section>
+    <section class="panel">
+      <h2>Lighthouse performance screenshots</h2>
+      <p class="note">The screenshots below are included as visual evidence from the Lighthouse checks supplied for this task.</p>
+      <figure class="audit-shot">
+        <figcaption><strong>Performance score — 100</strong><span class="note">Lighthouse performance score shown in the supplied report.</span></figcaption>
+        <a href="Screenshot%202026-11-06%20113614.png" target="_blank" rel="noopener">
+          <img src="Screenshot%202026-11-06%20113614.png" alt="Lighthouse report showing a performance score of 100 for the Web Programming Portfolio" loading="lazy" decoding="async" width="1882" height="743">
+        </a>
+      </figure>
+      <figure class="audit-shot">
+        <figcaption><strong>Insights and diagnostics</strong><span class="note">Lighthouse audit details highlighting render-blocking requests, network dependencies, and unused JavaScript.</span></figcaption>
+        <a href="Screenshot%202026-11-06%20113700.png" target="_blank" rel="noopener">
+          <img src="Screenshot%202026-11-06%20113700.png" alt="Lighthouse insights and diagnostics for the Web Programming Portfolio" loading="lazy" decoding="async" width="1882" height="743">
+        </a>
+      </figure>
+    </section>
+    <style>
+      .audit-shot{margin:22px 0 0;padding-top:18px;border-top:1px solid #e8edf3}
+      .audit-shot figcaption{display:grid;gap:3px;margin-bottom:12px}
+      .audit-shot img{display:block;width:100%;height:auto;border:1px solid #dfe6ee;border-radius:10px}
+      .audit-shot a:focus-visible{outline:3px solid #245f9c;outline-offset:4px;border-radius:10px}
+    </style>
+    <section class="panel"><h2>What changed from the original website?</h2>
+      <p class="note">The original portfolio already had a clear layout and working assignment links. I kept that design and focused on the parts that could make the page heavier or slower.</p>
+      <div class="comparison">
+        <div class="compare-row"><div class="compare-label">Original version</div><div>Loaded web fonts from an external provider, used heavier card shadows, and rebuilt search text collections whenever the user typed.</div></div>
+        <div class="compare-row"><div class="compare-label">Updated version</div><div>Uses system fonts, lighter visual effects, off-screen content rendering hints, and cached search text to avoid repeated work.</div></div>
+      </div>
+      <p class="note" style="margin-top:14px">The goal was to improve loading and interaction efficiency without changing the portfolio's familiar blue-and-white appearance or removing coursework.</p>
+    </section>
+    <section class="panel"><h2>What the Lighthouse insights tell us</h2>
+      <div class="insight"><div class="insight-title">Render-blocking requests · estimated 340 ms</div><p>External resources can delay the first render. Replacing the externally loaded font with a system font removes that font request from the critical loading path.</p></div>
+      <div class="insight"><div class="insight-title">Unused JavaScript · estimated 108 KiB</div><p>The audit flags JavaScript that may not be needed for the initial page. Keeping the portfolio's interaction code small and avoiding unnecessary scripts helps reduce download and processing work.</p></div>
+      <div class="insight"><div class="insight-title">Main-thread work · 1 long task detected</div><p>Long JavaScript tasks can make a page feel less responsive. Caching assignment text and using a simple search loop reduces repeated processing during typing.</p></div>
+      <div class="insight"><div class="insight-title">Network dependency tree</div><p>Fewer third-party resources mean fewer external connections for the browser to resolve before the page is ready.</p></div>
+      <p class="note">These timings and warnings are the estimates shown in the supplied audit screenshot. They are diagnostic clues, not guaranteed savings; the updated page should be audited under the same Lighthouse conditions for a fair comparison.</p>
+    </section>
+    <section class="panel"><h2>Takeaway</h2><p>This task demonstrates that performance work is not only about visual redesign. Small technical changes — fewer external requests, less rendering work outside the viewport, lighter effects, and more efficient JavaScript — can make an existing site leaner while preserving its content and usability.</p><p><a href="../index.html">Visit the updated Web Programming Portfolio →</a></p></section>
+  </main>
+</body>
+</html>
