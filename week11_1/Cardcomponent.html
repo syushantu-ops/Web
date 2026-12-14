@@ -1,1 +1,449 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f1e9;
+      color: #292d32;
+      padding: 30px 15px;
+      margin: 0;
+      transition: 0.3s ease;
+    }
+
+    #root {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .dark {
+      background: #191d24;
+      color: #f1f1f1;
+      min-height: 100vh;
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .card {
+      background: #fffdf8;
+      color: #292d32;
+      border: 1px solid #e8e0d3;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 22px rgba(0,0,0,0.08);
+    }
+
+    .dark .card {
+      background: #252c36;
+      color: #f1f1f1;
+      border-color: #394351;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 5px;
+      letter-spacing: -1px;
+    }
+
+    h3 {
+      font-size: 19px;
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    button {
+      background: #d97745;
+      color: white;
+      border: none;
+      padding: 10px 17px;
+      border-radius: 8px;
+      margin: 5px 3px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #b85d31;
+      transform: translateY(-2px);
+    }
+
+    input:not([type="checkbox"]) {
+      padding: 11px 13px;
+      margin: 7px 4px;
+      border: 1px solid #ded6ca;
+      border-radius: 8px;
+      outline: none;
+      background: #faf8f3;
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    input:focus {
+      border-color: #d97745;
+      box-shadow: 0 0 0 3px rgba(217,119,69,0.12);
+    }
+
+    .dark input:not([type="checkbox"]) {
+      background: #343d49;
+      color: white;
+      border-color: #4b5563;
+    }
+
+    li {
+      margin: 13px 0;
+      padding: 9px 0;
+      border-bottom: 1px solid #eee8de;
+    }
+
+    .dark li {
+      border-color: #394351;
+    }
+
+    .delete {
+      background: #c94c4c;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .delete:hover {
+      background: #a93232;
+    }
+
+    .status {
+      color: #238b64;
+      font-weight: bold;
+      background: #e7f5ed;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .dark .status {
+      background: #203c32;
+      color: #70d6a6;
+    }
+
+    .progress {
+      background: #e9e3d9;
+      height: 12px;
+      border-radius: 20px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    .bar {
+      background: linear-gradient(90deg, #d97745, #f2ad65);
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.4s ease;
+    }
+
+    .dark .progress {
+      background: #414b58;
+    }
+
+    .dark h2 {
+      color: #f2ad65;
+    }
+
+    label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: #d97745;
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 15px 10px;
+      }
+
+      .card {
+        padding: 17px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+
+      input:not([type="checkbox"]) {
+        width: 100%;
+        margin: 7px 0;
+      }
+
+      button {
+        padding: 9px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const { useState } = React;
+
+    function Card({ title, children }) {
+      const [show, setShow] = useState(true);
+
+      return (
+        <div className="card">
+          <h3>{title}</h3>
+
+          <button onClick={() => setShow(!show)}>
+            {show ? "Hide ▲" : "Show ▼"}
+          </button>
+
+          {show && <div>{children}</div>}
+        </div>
+      );
+    }
+
+    function App() {
+      const [name, setName] = useState("Sushant Neupane");
+      const [intro, setIntro] = useState("Computer Engineering Student - Gachon University");
+
+      const [topics, setTopics] = useState([
+        "React Components",
+        "Props and State",
+        "JavaScript"
+      ]);
+
+      const [newTopic, setNewTopic] = useState("");
+
+      const [tasks, setTasks] = useState([
+        { id: 1, text: "Build a student portfolio component", done: false },
+        { id: 2, text: "Practice reusable components and props", done: false },
+        { id: 3, text: "Learn React useState", done: true }
+      ]);
+
+      const [newTask, setNewTask] = useState("");
+      const [likes, setLikes] = useState(0);
+      const [dark, setDark] = useState(false);
+      const [editing, setEditing] = useState(false);
+
+      const completed = tasks.filter(task => task.done).length;
+
+      function addTopic() {
+        if (newTopic.trim() !== "") {
+          setTopics([...topics, newTopic]);
+          setNewTopic("");
+        }
+      }
+
+      function deleteTopic(index) {
+        setTopics(topics.filter((topic, i) => i !== index));
+      }
+
+      function addTask() {
+        if (newTask.trim() !== "") {
+          setTasks([...tasks, {
+            id: Date.now(),
+            text: newTask,
+            done: false
+          }]);
+          setNewTask("");
+        }
+      }
+
+      function toggleTask(id) {
+        setTasks(tasks.map(task =>
+          task.id === id ? { ...task, done: !task.done } : task
+        ));
+      }
+
+      function deleteTask(id) {
+        setTasks(tasks.filter(task => task.id !== id));
+      }
+
+      function reset() {
+        setName("Sushant Neupane");
+        setIntro("Computer Engineering Student - Gachon University");
+        setTopics(["React Components", "Props and State", "JavaScript"]);
+        setTasks([
+          { id: 1, text: "Build a student portfolio component", done: false },
+          { id: 2, text: "Practice reusable components and props", done: false },
+          { id: 3, text: "Learn React useState", done: true }
+        ]);
+        setLikes(0);
+        setNewTopic("");
+        setNewTask("");
+      }
+
+      return (
+        <div className={dark ? "dark" : ""}>
+
+          <button onClick={() => setDark(!dark)}>
+            {dark ? "☀️ Light Mode" : "🌙 Dark Mode"}
+          </button>
+
+          <h2>{name}</h2>
+          <p>{intro}</p>
+
+          <button onClick={() => setEditing(!editing)}>
+            {editing ? "Close Editor" : "Edit Profile"}
+          </button>
+
+          {editing && (
+            <div className="card">
+              <h3>Edit Profile</h3>
+
+              <input
+                value={name}
+                onChange={e => setName(e.target.value)}
+                placeholder="Enter your name"
+              />
+
+              <input
+                value={intro}
+                onChange={e => setIntro(e.target.value)}
+                placeholder="Enter introduction"
+              />
+            </div>
+          )}
+
+          <Card title="📚 My Lecture Topics">
+
+            <ul>
+              {topics.map((topic, index) => (
+                <li key={index}>
+                  {topic}
+                  <button className="delete"
+                    onClick={() => deleteTopic(index)}>
+                    Delete
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <input
+              value={newTopic}
+              onChange={e => setNewTopic(e.target.value)}
+              placeholder="Add a new topic"
+            />
+
+            <button onClick={addTopic}>Add Topic</button>
+
+            <p>Total Topics: {topics.length}</p>
+
+          </Card>
+
+          <Card title="📝 My Homework">
+
+            <p>Completed: {completed} / {tasks.length}</p>
+
+            <div className="progress">
+              <div
+                className="bar"
+                style={{
+                  width: tasks.length
+                    ? (completed / tasks.length * 100) + "%"
+                    : "0%"
+                }}
+              ></div>
+            </div>
+
+            <ul>
+              {tasks.map(task => (
+                <li key={task.id}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={task.done}
+                      onChange={() => toggleTask(task.id)}
+                    />
+
+                    <span style={{
+                      textDecoration: task.done ? "line-through" : "none"
+                    }}>
+                      {task.text}
+                    </span>
+                  </label>
+
+                  <button className="delete"
+                    onClick={() => deleteTask(task.id)}>
+                    Delete
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <input
+              value={newTask}
+              onChange={e => setNewTask(e.target.value)}
+              placeholder="Add new homework"
+            />
+
+            <button onClick={addTask}>Add Homework</button>
+
+            <p className="status">
+              {tasks.length > 0 && completed === tasks.length
+                ? "All homework completed! 🎉"
+                : "Keep working! 💪"}
+            </p>
+
+          </Card>
+
+          <Card title="❤️ My Activity">
+
+            <h3>Support My Work</h3>
+
+            <p>Likes: {likes}</p>
+
+            <button onClick={() => setLikes(likes + 1)}>
+              ❤️ Like
+            </button>
+
+            <button onClick={() => setLikes(0)}>
+              Reset Likes
+            </button>
+
+          </Card>
+
+          <button className="delete" onClick={reset}>
+            Reset Everything
+          </button>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root"))
+      .render(<App />);
+
+  </script>
+
+</body>
+</html>
