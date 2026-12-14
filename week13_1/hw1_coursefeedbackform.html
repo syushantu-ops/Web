@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Feedback | Week 13</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #183238;
+      --muted: #60777a;
+      --accent: #087f75;
+      --background: #f1f6f3;
+      --border: #d8e5df;
+      --white: #ffffff;
+    }
+
+    body {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      color: var(--ink);
+      background: var(--background);
+      font-family: Inter, system-ui, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      background: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .back-button:hover {
+      background: #e5f2ec;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #14343a;
+      font-size: 2rem;
+      letter-spacing: -0.8px;
+    }
+
+    h2, h3 {
+      color: #17454a;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.3rem;
+    }
+
+    .lead {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .panel {
+      margin: 1.5rem 0;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 8px 22px rgba(21, 58, 52, 0.06);
+    }
+
+    .field {
+      margin-bottom: 1.1rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .control {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c9d9d2;
+      border-radius: 8px;
+      font: inherit;
+      background: #fbfdfc;
+    }
+
+    .control:focus {
+      outline: 3px solid #b9e4d7;
+      border-color: var(--accent);
+    }
+
+    textarea.control {
+      resize: vertical;
+    }
+
+    fieldset {
+      margin: 0 0 1.1rem;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    legend {
+      padding: 0 6px;
+      color: #17454a;
+      font-weight: 700;
+    }
+
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 5px 14px 5px 0;
+      cursor: pointer;
+    }
+
+    .choice input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+
+    .error {
+      margin: 5px 0 0;
+      color: #b42318;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .invalid {
+      border-color: #b42318;
+    }
+
+    .counter {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    .counter.low {
+      color: #b42318;
+      font-weight: 700;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: white;
+      background: var(--accent);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #075e58;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .success {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f0faf4;
+      text-align: center;
+    }
+
+    .success h2 {
+      margin-top: 0;
+      color: #087f52;
+    }
+
+    .log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+
+    .log-head h2 {
+      margin: 0;
+    }
+
+    .secondary {
+      padding: 7px 12px;
+      border-color: var(--border);
+      color: var(--ink);
+      background: white;
+    }
+
+    .secondary:hover:not(:disabled) {
+      color: var(--ink);
+      background: #e5f2ec;
+    }
+
+    .log {
+      min-height: 55px;
+      max-height: 200px;
+      margin-top: 10px;
+      padding: 12px;
+      overflow-y: auto;
+      border-radius: 9px;
+      color: #a7f3d0;
+      background: #172b35;
+      font: 0.82rem/1.6 Consolas, monospace;
+    }
+
+    .log:empty::before {
+      content: "Submitted feedback will appear here.";
+      color: #64748b;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      border-radius: 10px;
+      color: #e5e7eb;
+      background: #172b35;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.25rem 0.85rem;
+      }
+
+      .panel {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-button" href="index.html">← Back to Week 13</a>
+
+  <h1>Course Feedback Form</h1>
+  <p class="lead">
+    Share your experience with the course. Complete the required fields,
+    select your rating, and leave an optional comment.
+  </p>
+
+  <div class="panel">
+    <form id="feedback" novalidate>
+      <div class="field">
+        <label for="f-name">Student Name *</label>
+        <input class="control" id="f-name" type="text" name="name">
+        <p class="error" id="name-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="f-id">Student ID (8 digits) *</label>
+        <input class="control" id="f-id" type="text" name="studentId"
+          inputmode="numeric" maxlength="8">
+        <p class="error" id="studentId-error" hidden></p>
+      </div>
+
+      <fieldset id="ratings">
+        <legend>Course Rating *</legend>
+        <p class="error" id="rating-error" hidden></p>
+      </fieldset>
+
+      <fieldset id="topics">
+        <legend>Topics Covered Well (Optional)</legend>
+      </fieldset>
+
+      <div class="field">
+        <label for="f-comments">Additional Comments</label>
+        <textarea class="control" id="f-comments" name="comments"
+          rows="4" maxlength="300"
+          placeholder="Write your feedback here..."></textarea>
+        <p class="counter" id="comment-count" aria-live="polite">0 / 300</p>
+      </div>
+
+      <button type="submit" id="submit" disabled>
+        Submit Feedback
+      </button>
+    </form>
+
+    <div id="thanks" class="success" hidden>
+      <h2 id="thanks-title"></h2>
+      <p>Your feedback has been successfully received. Thank you for sharing your thoughts!</p>
+      <button type="button" id="again">Submit Another Response</button>
+    </div>
+  </div>
+
+  <div class="log-head">
+    <h2>Console Output</h2>
+    <button type="button" class="secondary" id="clear-log">Clear</button>
+  </div>
+
+  <div class="log" id="log" aria-live="polite"></div>
+
+  <h2>React Version</h2>
+  <pre><code>import { useState } from 'react';
+
+const RATINGS = [
+  { value: '5', label: '⭐⭐⭐⭐⭐' },
+  { value: '4', label: '⭐⭐⭐⭐' },
+  { value: '3', label: '⭐⭐⭐' }
+];
+
+const TOPICS = ['HTML', 'CSS', 'JavaScript', 'Git', 'React'];
+const MAX_COMMENT = 300;
+
+const INITIAL_FORM = {
+  name: '',
+  studentId: '',
+  rating: '',
+  topics: [],
+  comments: ''
+};
+
+function CourseFeedbackForm() {
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
+  const [submittedName, setSubmittedName] = useState('');
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    const newValue = name === 'comments'
+      ? value.slice(0, MAX_COMMENT)
+      : value;
+
+    setForm(prev => ({ ...prev, [name]: newValue }));
+
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: '' }));
+    }
+  }
+
+  function handleTopic(topic, checked) {
+    setForm(prev => ({
+      ...prev,
+      topics: checked
+        ? [...prev.topics, topic]
+        : prev.topics.filter(t => t !== topic)
+    }));
+  }
+
+  function validate() {
+    const errs = {};
+
+    if (!form.name.trim()) {
+      errs.name = 'Student name is required';
+    }
+
+    if (!form.studentId) {
+      errs.studentId = 'Student ID is required';
+    } else if (!/^\\d{8}$/.test(form.studentId)) {
+      errs.studentId = 'Student ID must be exactly 8 digits';
+    }
+
+    if (!form.rating) {
+      errs.rating = 'Please choose a rating';
+    }
+
+    return errs;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const errs = validate();
+
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+
+    console.log('Feedback submitted:', form);
+    setSubmittedName(form.name.trim());
+    setForm(INITIAL_FORM);
+    setErrors({});
+  }
+
+  const requiredEmpty =
+    !form.name.trim() || !/^\\d{8}$/.test(form.studentId) || !form.rating;
+
+  const remaining = MAX_COMMENT - form.comments.length;
+
+  if (submittedName) {
+    return (
+      &lt;div&gt;
+        &lt;h2&gt;Thank you, {submittedName}!&lt;/h2&gt;
+        &lt;p&gt;Your feedback has been received.&lt;/p&gt;
+        &lt;button onClick={() => setSubmittedName('')}&gt;
+          Submit another response
+        &lt;/button&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit} noValidate&gt;
+      &lt;input
+        name="name"
+        value={form.name}
+        onChange={handleChange}
+        placeholder="Student Name"
+      /&gt;
+
+      &lt;input
+        name="studentId"
+        value={form.studentId}
+        onChange={handleChange}
+        placeholder="8-digit Student ID"
+      /&gt;
+
+      {RATINGS.map(r => (
+        &lt;label key={r.value}&gt;
+          &lt;input
+            type="radio"
+            name="rating"
+            value={r.value}
+            checked={form.rating === r.value}
+            onChange={handleChange}
+          /&gt;
+          {r.label}
+        &lt;/label&gt;
+      ))}
+
+      {TOPICS.map(topic => (
+        &lt;label key={topic}&gt;
+          &lt;input
+            type="checkbox"
+            checked={form.topics.includes(topic)}
+            onChange={e => handleTopic(topic, e.target.checked)}
+          /&gt;
+          {topic}
+        &lt;/label&gt;
+      ))}
+
+      &lt;textarea
+        name="comments"
+        value={form.comments}
+        onChange={handleChange}
+        maxLength={MAX_COMMENT}
+      /&gt;
+
+      &lt;p&gt;{form.comments.length} / {MAX_COMMENT}&lt;/p&gt;
+
+      &lt;button type="submit" disabled={requiredEmpty}&gt;
+        Submit Feedback
+      &lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default CourseFeedbackForm;</code></pre>
+
+  <footer>
+    Sushant Neupane · Web Programming · Week 13 · React Forms
+  </footer>
+
+  <script>
+    const RATINGS = [
+      { value: '5', label: '⭐⭐⭐⭐⭐' },
+      { value: '4', label: '⭐⭐⭐⭐' },
+      { value: '3', label: '⭐⭐⭐' }
+    ];
+
+    const TOPICS = ['HTML', 'CSS', 'JavaScript', 'Git', 'React'];
+    const MAX_COMMENT = 300;
+
+    const INITIAL_FORM = {
+      name: '',
+      studentId: '',
+      rating: '',
+      topics: [],
+      comments: ''
+    };
+
+    let form = { ...INITIAL_FORM };
+    let errors = {};
+    let submittedName = '';
+
+    const formEl = document.getElementById('feedback');
+    const logEl = document.getElementById('log');
+
+    document.getElementById('rating-error').insertAdjacentHTML(
+      'beforebegin',
+      RATINGS.map(r => `
+        <label class="choice">
+          <input type="radio" name="rating" value="${r.value}">
+          <span>${r.label}</span>
+        </label>
+      `).join('')
+    );
+
+    document.getElementById('topics').insertAdjacentHTML(
+      'beforeend',
+      TOPICS.map(topic => `
+        <label class="choice">
+          <input type="checkbox" name="topic" value="${topic}">
+          ${topic}
+        </label>
+      `).join('')
+    );
+
+    function log(...args) {
+      console.log(...args);
+
+      const line = document.createElement('div');
+      line.textContent = args.map(item =>
+        typeof item === 'string' ? item : JSON.stringify(item)
+      ).join(' ');
+
+      logEl.append(line);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function validate() {
+      const errs = {};
+
+      if (!form.name.trim()) {
+        errs.name = 'Student name is required';
+      }
+
+      if (!form.studentId) {
+        errs.studentId = 'Student ID is required';
+      } else if (!/^\d{8}$/.test(form.studentId)) {
+        errs.studentId = 'Student ID must be exactly 8 digits';
+      }
+
+      if (!form.rating) {
+        errs.rating = 'Please choose a rating';
+      }
+
+      return errs;
+    }
+
+    function render() {
+      formEl.hidden = Boolean(submittedName);
+      document.getElementById('thanks').hidden = !submittedName;
+
+      document.getElementById('thanks-title').textContent =
+        `Thank you, ${submittedName}!`;
+
+      ['name', 'studentId', 'comments'].forEach(name => {
+        formEl.elements[name].value = form[name];
+      });
+
+      formEl.querySelectorAll('input[name="rating"]').forEach(radio => {
+        radio.checked = form.rating === radio.value;
+      });
+
+      formEl.querySelectorAll('input[name="topic"]').forEach(box => {
+        box.checked = form.topics.includes(box.value);
+      });
+
+      ['name', 'studentId', 'rating'].forEach(name => {
+        const message = errors[name] || '';
+        const errorEl = document.getElementById(`${name}-error`);
+
+        errorEl.textContent = message;
+        errorEl.hidden = !message;
+
+        if (name !== 'rating') {
+          formEl.elements[name].classList.toggle('invalid', Boolean(message));
+        }
+      });
+
+      const remaining = MAX_COMMENT - form.comments.length;
+      const count = document.getElementById('comment-count');
+
+      count.textContent = `${form.comments.length} / ${MAX_COMMENT}`;
+      count.classList.toggle('low', remaining < 30);
+
+      document.getElementById('submit').disabled =
+        !form.name.trim() ||
+        !/^\d{8}$/.test(form.studentId) ||
+        !form.rating;
+    }
+
+    function handleChange(e) {
+      const { name, value, checked } = e.target;
+
+      if (name === 'topic') {
+        const others = form.topics.filter(topic => topic !== value);
+
+        form = {
+          ...form,
+          topics: checked ? [...others, value] : others
+        };
+      } else {
+        const newValue = name === 'comments'
+          ? value.slice(0, MAX_COMMENT)
+          : value;
+
+        form = { ...form, [name]: newValue };
+
+        if (errors[name]) {
+          errors = { ...errors, [name]: '' };
+        }
+      }
+
+      render();
+    }
+
+    formEl.addEventListener('input', handleChange);
+    formEl.addEventListener('change', handleChange);
+
+    formEl.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const validationErrors = validate();
+
+      if (Object.keys(validationErrors).length > 0) {
+        errors = validationErrors;
+        render();
+        return;
+      }
+
+      log('Feedback submitted:', form);
+
+      submittedName = form.name.trim();
+      form = { ...INITIAL_FORM, topics: [] };
+      errors = {};
+
+      render();
+    });
+
+    document.getElementById('again').addEventListener('click', () => {
+      submittedName = '';
+      render();
+    });
+
+    document.getElementById('clear-log').addEventListener('click', () => {
+      logEl.textContent = '';
+    });
+
+    render();
+  </script>
+</body>
+</html>
