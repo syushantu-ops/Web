@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14.2 | Build a Simple Node.js Server</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:#090d16;
+  --panel:#111827;
+  --panel2:#172235;
+  --line:#26344a;
+  --text:#e7edf7;
+  --muted:#8d9bb1;
+  --accent:#8b7cff;
+  --cyan:#42d6d0;
+  --green:#50d6a0;
+  --red:#ff737d;
+  --yellow:#f6c96a;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.6;
+}
+button,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(9,13,22,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1450px;
+  margin:auto;
+  padding:15px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#8b7cff,#42d6d0);
+  color:#08111b;font-weight:900;font-size:18px;
+}
+.nav-right{display:flex;align-items:center;gap:12px}
+.pill{
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:7px 12px;
+  border-radius:30px;
+  color:var(--muted);
+  font-size:12px;
+}
+main{max-width:1450px;margin:auto;padding:34px 28px 70px}
+.hero{
+  padding:35px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(139,124,255,.19),transparent 35%),
+    linear-gradient(120deg,#151d30,#101827);
+  margin-bottom:25px;
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}
+.hero p{max-width:720px;color:var(--muted);margin-bottom:20px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta{
+  background:#1d2940;border:1px solid #34415a;
+  padding:8px 13px;border-radius:10px;font-size:12px;
+}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+.sidebar{
+  align-self:start;position:sticky;top:85px;
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:18px;padding:18px;
+}
+.side-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1.5px;margin:5px 10px 12px}
+.side-link{
+  display:block;color:var(--muted);padding:10px 12px;
+  border-radius:9px;font-size:13px;margin:3px 0;
+}
+.side-link:hover,.side-link.active{background:#202b43;color:white;text-decoration:none}
+.content{min-width:0}
+.section{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:18px;padding:25px;margin-bottom:20px;
+  scroll-margin-top:90px;
+}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.number{
+  width:34px;height:34px;display:grid;place-items:center;
+  background:#29264b;color:#b8adff;border-radius:10px;font-weight:800;
+}
+h2{font-size:21px;margin:0}
+h3{font-size:15px;margin:20px 0 9px}
+p{color:#b3bfd0}
+.muted{color:var(--muted)}
+.callout{
+  padding:15px 17px;border-radius:12px;
+  background:#17283a;border:1px solid #29445a;
+  border-left:3px solid var(--cyan);margin:16px 0;
+}
+.callout strong{color:var(--cyan)}
+.steps{padding-left:22px;color:#b3bfd0}
+.steps li{padding:5px 0}
+.code{
+  background:#080e19;border:1px solid var(--line);
+  border-radius:12px;padding:16px;
+  font:12px/1.8 'JetBrains Mono',monospace;
+  overflow-x:auto;color:#b8c8e0;white-space:pre;
+}
+.editor-shell{
+  border:1px solid var(--line);border-radius:15px;overflow:hidden;
+  background:#080e19;
+}
+.editor-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 15px;background:#141e30;
+  border-bottom:1px solid var(--line);
+}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{
+  background:transparent;color:var(--muted);
+  border:1px solid transparent;padding:7px 11px;border-radius:7px;
+  font-size:12px;
+}
+.tab.active{background:#26334b;color:white;border-color:#3c4b67}
+.editor-area{padding:0}
+textarea{
+  width:100%;min-height:310px;resize:vertical;
+  background:#080e19;color:#c7d6ed;
+  border:0;outline:0;padding:20px;
+  font:12px/1.8 'JetBrains Mono',monospace;
+  tab-size:2;
+}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{
+  border:1px solid var(--line);border-radius:9px;
+  padding:9px 14px;background:#202c42;color:var(--text);
+  font-size:12px;font-weight:700;
+}
+.btn:hover{filter:brightness(1.2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.success{background:#174d40;border-color:#286e5b;color:#8ff0c7}
+.btn.danger{background:#4a2631;border-color:#713844;color:#ffadb3}
+.btn.small{padding:6px 10px}
+.terminal{
+  background:#050a12;border-top:1px solid var(--line);
+  min-height:125px;padding:15px;
+  font:12px/1.8 'JetBrains Mono',monospace;
+  color:#a9b8ce;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.terminal-title{color:var(--cyan);margin-bottom:8px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.dot.running{background:var(--green)}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.route{
+  background:#0c1422;border:1px solid var(--line);
+  border-radius:12px;padding:15px;
+}
+.route-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.route code{color:var(--cyan);font-family:'JetBrains Mono',monospace}
+.route p{font-size:12px;margin:7px 0 12px}
+.result{
+  margin-top:10px;padding:10px;border-radius:8px;
+  background:#111d2c;color:var(--muted);font:11px 'JetBrains Mono',monospace;
+  overflow-wrap:anywhere;min-height:35px;
+}
+.check-list{display:grid;gap:10px}
+.check-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px;background:#0d1625;border:1px solid var(--line);
+  border-radius:10px;font-size:13px;
+}
+.check-icon{
+  width:23px;height:23px;display:grid;place-items:center;
+  background:#27344a;border-radius:50%;font-size:12px;
+}
+.check-icon.pass{background:#174b3a;color:#83f1bb}
+.check-icon.fail{background:#512b34;color:#ffadb3}
+.exercise{
+  background:#0d1625;border:1px solid var(--line);
+  padding:16px;border-radius:12px;margin:12px 0;
+}
+.exercise strong{color:var(--cyan)}
+.grade-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.grade-form input{
+  flex:1;min-width:100px;background:#080e19;
+  color:white;border:1px solid var(--line);border-radius:8px;
+  padding:10px;outline:none;
+}
+.grade-output{
+  margin-top:12px;background:#111d2c;border-radius:10px;
+  padding:13px;color:var(--cyan);font-family:'JetBrains Mono',monospace;
+  min-height:42px;
+}
+footer{
+  border-top:1px solid var(--line);padding:24px;text-align:center;
+  color:var(--muted);font-size:12px;
+}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+  .side-title{width:100%}
+}
+@media(max-width:580px){
+  main{padding:20px 14px 45px}
+  .nav{padding:12px 15px}
+  .hero{padding:23px}
+  .section{padding:18px}
+  .route-grid{grid-template-columns:1fr}
+  .nav-right .pill:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">N</div>
+      <span>DEV<span style="color:var(--cyan)">LAB</span></span>
+    </div>
+    <div class="nav-right">
+      <span class="pill">WEB PROGRAMMING</span>
+      <span class="pill">WEEK 14.2</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Practical Assignment / Backend Development</div>
+    <h1>Build a Simple<br><span style="color:var(--accent)">Node.js Server.</span></h1>
+    <p>Learn how backend servers work by creating a simple HTTP server, handling different routes, returning responses, and testing your application.</p>
+    <div class="hero-meta">
+      <span class="meta">Node.js</span>
+      <span class="meta">HTTP Server</span>
+      <span class="meta">Routing</span>
+      <span class="meta">Backend Basics</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">ASSIGNMENT CONTENTS</div>
+      <nav>
+        <a class="side-link active" href="#overview">01 · Overview</a>
+        <a class="side-link" href="#objectives">02 · Objectives</a>
+        <a class="side-link" href="#setup">03 · Setup</a>
+        <a class="side-link" href="#editor">04 · Code Editor</a>
+        <a class="side-link" href="#routes">05 · Test Routes</a>
+        <a class="side-link" href="#checks">06 · Auto Checks</a>
+        <a class="side-link" href="#extension">07 · Extension</a>
+        <a class="side-link" href="#deployment">08 · Deployment</a>
+        <a class="side-link" href="#practice">09 · Exercises</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="section" id="overview">
+        <div class="section-head">
+          <div class="number">01</div>
+          <h2>Assignment Overview</h2>
+        </div>
+        <p>In this assignment, you will create a basic web server using Node.js. The server will listen for incoming HTTP requests and respond with different content depending on the requested URL.</p>
+        <div class="callout">
+          <strong>Your mission:</strong> Build a working server that responds to multiple routes and understand how a backend application communicates with a browser.
+        </div>
+        <h3>What you will build</h3>
+        <ul class="steps">
+          <li>A basic Node.js HTTP server.</li>
+          <li>A homepage available at the root route.</li>
+          <li>A route that displays the current server time.</li>
+          <li>A route that returns JSON data.</li>
+          <li>A custom response for unknown routes.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="objectives">
+        <div class="section-head">
+          <div class="number">02</div>
+          <h2>Learning Objectives</h2>
+        </div>
+        <p>By completing this activity, you should be able to:</p>
+        <ul class="steps">
+          <li>Understand the purpose of Node.js.</li>
+          <li>Create a server using the built-in HTTP module.</li>
+          <li>Understand HTTP requests and responses.</li>
+          <li>Handle different URL routes.</li>
+          <li>Return HTML and JSON responses.</li>
+          <li>Test a local server using a browser.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="setup">
+        <div class="section-head">
+          <div class="number">03</div>
+          <h2>Environment Setup</h2>
+        </div>
+        <p>Make sure Node.js is installed on your computer. Open your terminal and check the installed versions.</p>
+        <div class="code">node -v
+npm -v</div>
+        <h3>Create your project folder</h3>
+        <div class="code">mkdir node-server-project
+cd node-server-project
+npm init -y</div>
+        <h3>Create the server file</h3>
+        <p>Create a file named <code>server.js</code>. You will write your Node.js server code inside this file.</p>
+        <div class="callout">
+          <strong>Note:</strong> The interactive editor below is a learning simulation. To run a real Node.js server, use your computer's terminal and Node.js installation.
+        </div>
+      </section>
+
+      <section class="section" id="editor">
+        <div class="section-head">
+          <div class="number">04</div>
+          <h2>Interactive Code Workspace</h2>
+        </div>
+        <p>Explore the sample project files, edit the server code, and use the controls to simulate running your application.</p>
+        <div class="editor-shell">
+          <div class="editor-top">
+            <div class="tabs">
+              <button class="tab active" data-file="server.js">server.js</button>
+              <button class="tab" data-file="package.json">package.json</button>
+              <button class="tab" data-file="README.md">README.md</button>
+            </div>
+            <div class="status"><span class="dot" id="serverDot"></span><span id="serverStatus">Server stopped</span></div>
+          </div>
+          <div class="editor-area">
+            <textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+          </div>
+          <div class="editor-top">
+            <div class="actions">
+              <button class="btn primary" id="runBtn">▶ Run</button>
+              <button class="btn danger" id="stopBtn">■ Stop</button>
+              <button class="btn" id="resetBtn">↻ Reset</button>
+            </div>
+            <span class="muted" style="font-size:11px">Interactive simulation</span>
+          </div>
+          <div class="terminal">
+            <div class="terminal-title">TERMINAL — OUTPUT</div>
+            <div id="terminalOutput">Welcome to DEVLAB Terminal.
+Select Run to start the simulated Node.js server.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="routes">
+        <div class="section-head">
+          <div class="number">05</div>
+          <h2>HTTP Route Testing</h2>
+        </div>
+        <p>Once the simulated server is running, test each route below. Each route demonstrates a different type of server response.</p>
+        <div class="route-grid">
+          <div class="route">
+            <div class="route-top"><strong>Homepage</strong><code>GET /</code></div>
+            <p>Returns a welcome message.</p>
+            <button class="btn small test-route" data-route="/">Test route</button>
+            <div class="result" id="result-home">Waiting for request...</div>
+          </div>
+          <div class="route">
+            <div class="route-top"><strong>Server Time</strong><code>GET /time</code></div>
+            <p>Returns the current date and time.</p>
+            <button class="btn small test-route" data-route="/time">Test route</button>
+            <div class="result" id="result-time">Waiting for request...</div>
+          </div>
+          <div class="route">
+            <div class="route-top"><strong>JSON Data</strong><code>GET /data</code></div>
+            <p>Returns structured JSON information.</p>
+            <button class="btn small test-route" data-route="/data">Test route</button>
+            <div class="result" id="result-data">Waiting for request...</div>
+          </div>
+          <div class="route">
+            <div class="route-top"><strong>Unknown Route</strong><code>GET /unknown</code></div>
+            <p>Demonstrates a 404 response.</p>
+            <button class="btn small test-route" data-route="/unknown">Test route</button>
+            <div class="result" id="result-unknown">Waiting for request...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="checks">
+        <div class="section-head">
+          <div class="number">06</div>
+          <h2>Automatic Project Checks</h2>
+        </div>
+        <p>Run the checks to review the important parts of your sample server implementation.</p>
+        <button class="btn primary" id="checkBtn">Run all checks</button>
+        <div class="check-list" id="checkList" style="margin-top:16px">
+          <div class="check-item"><span class="check-icon">–</span> HTTP module imported</div>
+          <div class="check-item"><span class="check-icon">–</span> Server created</div>
+          <div class="check-item"><span class="check-icon">–</span> Homepage route included</div>
+          <div class="check-item"><span class="check-icon">–</span> Time route included</div>
+          <div class="check-item"><span class="check-icon">–</span> JSON route included</div>
+          <div class="check-item"><span class="check-icon">–</span> 404 response included</div>
+        </div>
+      </section>
+
+      <section class="section" id="extension">
+        <div class="section-head">
+          <div class="number">07</div>
+          <h2>Extension: Student Grade Calculator</h2>
+        </div>
+        <p>Extend your backend learning by planning a simple Student Grade Calculator. The application should accept marks and return a calculated result.</p>
+        <h3>Try the calculator</h3>
+        <p>Enter a student's marks to see a sample result.</p>
+        <div class="grade-form">
+          <input type="text" id="studentName" placeholder="Student name">
+          <input type="number" id="studentMarks" placeholder="Marks (0–100)" min="0" max="100">
+          <button class="btn primary" id="calculateBtn">Calculate grade</button>
+        </div>
+        <div class="grade-output" id="gradeOutput">Your result will appear here.</div>
+        <h3>Suggested backend features</h3>
+        <ul class="steps">
+          <li>Accept student information.</li>
+          <li>Validate marks between 0 and 100.</li>
+          <li>Calculate a letter grade.</li>
+          <li>Return the result as JSON.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="deployment">
+        <div class="section-head">
+          <div class="number">08</div>
+          <h2>Deployment Guide — Render</h2>
+        </div>
+        <p>After completing and testing your server locally, you can explore deploying it using a hosting platform such as <a href="https://render.com/" target="_blank" rel="noopener">Render</a>.</p>
+        <ol class="steps">
+          <li>Upload your project to a GitHub repository.</li>
+          <li>Sign in to Render and create a new Web Service.</li>
+          <li>Connect your GitHub repository.</li>
+          <li>Set the build command to <code>npm install</code>.</li>
+          <li>Set the start command to <code>node server.js</code>.</li>
+          <li>Deploy the project and open the generated URL.</li>
+        </ol>
+        <div class="callout">
+          <strong>Important:</strong> For deployment, your server should listen on the port provided by the hosting platform, using <code>process.env.PORT</code> with a local fallback.
+        </div>
+        <div class="code">const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});</div>
+      </section>
+
+      <section class="section" id="practice">
+        <div class="section-head">
+          <div class="number">09</div>
+          <h2>Practice Exercises</h2>
+        </div>
+        <div class="exercise">
+          <strong>Exercise 01 — About Route</strong>
+          <p>Create an <code>/about</code> route that returns information about your application.</p>
+        </div>
+        <div class="exercise">
+          <strong>Exercise 02 — Contact Route</strong>
+          <p>Create a <code>/contact</code> route that returns contact information in JSON format.</p>
+        </div>
+        <div class="exercise">
+          <strong>Exercise 03 — Improve Error Handling</strong>
+          <p>Make your server return a clear 404 response whenever a user visits an unknown route.</p>
+        </div>
+        <div class="exercise">
+          <strong>Exercise 04 — Grade Calculator API</strong>
+          <p>Plan and implement a route that accepts student marks and returns the calculated grade.</p>
+        </div>
+        <h3>Submission Checklist</h3>
+        <div class="check-list">
+          <div class="check-item"><span class="check-icon">✓</span> server.js file completed</div>
+          <div class="check-item"><span class="check-icon">✓</span> Required routes implemented</div>
+          <div class="check-item"><span class="check-icon">✓</span> Application tested locally</div>
+          <div class="check-item"><span class="check-icon">✓</span> GitHub repository prepared</div>
+          <div class="check-item"><span class="check-icon">✓</span> Screenshots and assignment evidence collected</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>DEVLAB · WEEK 14.2</div>
+  <div style="margin-top:5px">Build · Test · Learn · Improve</div>
+</footer>
+
+<script>
+const defaults = {
+  "server.js": `const http = require('http');
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/') {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end('<h1>Welcome to my Node.js Server!</h1>');
+  } else if (req.url === '/time') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end(new Date().toString());
+  } else if (req.url === '/data') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      message: 'Hello from Node.js',
+      status: 'success'
+    }));
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('404 - Page Not Found');
+  }
+});
+
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, () => {
+  console.log(\`Server running on port \${PORT}\`);
+});`,
+  "package.json": `{
+  "name": "node-server-project",
+  "version": "1.0.0",
+  "description": "A simple Node.js HTTP server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}`,
+  "README.md": `# Node.js Server Project
+
+A simple HTTP server built using Node.js.
+
+## Routes
+
+- GET / — Homepage
+- GET /time — Current server time
+- GET /data — JSON response
+- GET /unknown — 404 response
+
+## Run
+
+node server.js
+
+Open http://localhost:3000 in your browser.`
+};
+
+let files = {...defaults};
+let currentFile = "server.js";
+let isRunning = false;
+
+const editor = document.getElementById("codeEditor");
+const terminal = document.getElementById("terminalOutput");
+
+function log(message) {
+  terminal.textContent += "\n" + message;
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+function openFile(file) {
+  files[currentFile] = editor.value;
+  currentFile = file;
+  editor.value = files[file];
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.file === file);
+  });
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => openFile(tab.dataset.file));
+});
+
+editor.addEventListener("input", () => {
+  files[currentFile] = editor.value;
+});
+
+function setStatus(running) {
+  isRunning = running;
+  document.getElementById("serverDot").classList.toggle("running", running);
+  document.getElementById("serverStatus").textContent = running ? "Server running · Port 3000" : "Server stopped";
+}
+
+document.getElementById("runBtn").addEventListener("click", () => {
+  files[currentFile] = editor.value;
+  if (isRunning) {
+    log("Server is already running.");
+    return;
+  }
+  setStatus(true);
+  log("> node server.js");
+  log("Starting Node.js server...");
+  log("Server running on port 3000");
+  log("Ready to accept HTTP requests.");
+});
+
+document.getElementById("stopBtn").addEventListener("click", () => {
+  if (!isRunning) {
+    log("No server is currently running.");
+    return;
+  }
+  setStatus(false);
+  log("Server stopped.");
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  files = {...defaults};
+  currentFile = "server.js";
+  editor.value = files[currentFile];
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.file === currentFile);
+  });
+  setStatus(false);
+  terminal.textContent = "Workspace reset successfully.\nAll sample files restored.";
+  document.querySelectorAll(".result").forEach(result => {
+    result.textContent = "Waiting for request...";
+  });
+  document.getElementById("checkList").innerHTML = `
+    <div class="check-item"><span class="check-icon">–</span> HTTP module imported</div>
+    <div class="check-item"><span class="check-icon">–</span> Server created</div>
+    <div class="check-item"><span class="check-icon">–</span> Homepage route included</div>
+    <div class="check-item"><span class="check-icon">–</span> Time route included</div>
+    <div class="check-item"><span class="check-icon">–</span> JSON route included</div>
+    <div class="check-item"><span class="check-icon">–</span> 404 response included</div>`;
+});
+
+function routeResponse(route) {
+  if (route === "/") {
+    return {status:200, body:"Welcome to my Node.js Server!"};
+  }
+  if (route === "/time") {
+    return {status:200, body:new Date().toString()};
+  }
+  if (route === "/data") {
+    return {status:200, body:JSON.stringify({
+      message:"Hello from Node.js",status:"success"
+    })};
+  }
+  return {status:404, body:"404 - Page Not Found"};
+}
+
+document.querySelectorAll(".test-route").forEach(button => {
+  button.addEventListener("click", () => {
+    if (!isRunning) {
+      log("Error: Start the server before testing routes.");
+      document.getElementById("result-" + getRouteId(button.dataset.route)).textContent = "Start the server first.";
+      return;
+    }
+    const route = button.dataset.route;
+    const response = routeResponse(route);
+    const id = getRouteId(route);
+    document.getElementById("result-" + id).textContent =
+      "HTTP " + response.status + " · " + response.body;
+    log("> GET " + route);
+    log("< HTTP " + response.status);
+    log(response.body);
+  });
+});
+
+function getRouteId(route) {
+  return route === "/" ? "home" :
+    route === "/time" ? "time" :
+    route === "/data" ? "data" : "unknown";
+}
+
+document.getElementById("checkBtn").addEventListener("click", () => {
+  files[currentFile] = editor.value;
+  const code = files["server.js"];
+  const checks = [
+    ["HTTP module imported", /require\\(['"]http['"]\\)/.test(code)],
+    ["Server created", /http\\.createServer/.test(code)],
+    ["Homepage route included", /req\\.url\\s*===?\\s*['"]\\/['"]/.test(code)],
+    ["Time route included", /['"]\\/time['"]/.test(code)],
+    ["JSON route included", /['"]\\/data['"]/.test(code)],
+    ["404 response included", /404/.test(code)]
+  ];
+
+  document.getElementById("checkList").innerHTML = checks.map(([label,pass]) =>
+    `<div class="check-item">
+      <span class="check-icon ${pass ? "pass" : "fail"}">${pass ? "✓" : "×"}</span>
+      ${label}
+      <span style="margin-left:auto;color:${pass ? "var(--green)" : "var(--red)"}">${pass ? "Passed" : "Missing"}</span>
+    </div>`
+  ).join("");
+
+  const passed = checks.filter(item => item[1]).length;
+  log(`Project checks completed: ${passed}/${checks.length} passed.`);
+});
+
+document.getElementById("calculateBtn").addEventListener("click", () => {
+  const name = document.getElementById("studentName").value.trim();
+  const marksValue = document.getElementById("studentMarks").value;
+  const output = document.getElementById("gradeOutput");
+
+  if (!name || marksValue === "") {
+    output.textContent = "Please enter the student name and marks.";
+    return;
+  }
+
+  const marks = Number(marksValue);
+
+  if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
+    output.textContent = "Marks must be between 0 and 100.";
+    return;
+  }
+
+  let grade;
+  if (marks >= 90) grade = "A+";
+  else if (marks >= 80) grade = "A";
+  else if (marks >= 70) grade = "B";
+  else if (marks >= 60) grade = "C";
+  else if (marks >= 50) grade = "D";
+  else grade = "F";
+
+  output.textContent = `${name} · ${marks}/100 · Grade: ${grade}`;
+});
+
+document.querySelectorAll(".side-link").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".side-link").forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+editor.value = files[currentFile];
+</script>
+</body>
+</html>
