@@ -1,0 +1,375 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 13.2 React Router and Navigation learning activities.">
+<title>Week 13.2 | React Router Task Page</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080d14;
+  --panel: #111c29;
+  --panel2: #172536;
+  --line: #2b3b4e;
+  --text: #edf4fb;
+  --muted: #9aabba;
+  --accent: #b6f36b;
+  --cyan: #71d9ce;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 85% 0%, #1b3040, transparent 38%), var(--bg);
+  color: var(--text);
+  font: 15px/1.7 Arial, sans-serif;
+}
+.wrap { width: min(1050px, 92%); margin: auto; }
+.top {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--cyan); }
+header { padding: 62px 0 38px; }
+.eyebrow, .tag {
+  color: var(--accent);
+  font: 11px monospace;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  margin: 15px 0;
+}
+h2 { margin: 10px 0; font-size: 22px; }
+p { color: var(--muted); }
+.intro { max-width: 700px; font-size: 16px; }
+.meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 6px 12px;
+  color: var(--cyan);
+  font: 11px monospace;
+}
+.card {
+  background: linear-gradient(145deg, var(--panel), #0e1722);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 23px;
+  margin: 15px 0;
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: #607b89; }
+.objectives { margin-bottom: 24px; }
+.objectives ul { padding-left: 22px; color: var(--muted); }
+.objectives li { margin: 6px 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.grid .card { margin: 0; }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #080f17;
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 9px;
+  color: var(--cyan);
+  font: 12px/1.8 Consolas, monospace;
+  overflow-x: auto;
+}
+code { color: var(--cyan); }
+.demo {
+  background: #080f17;
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 9px;
+  margin-top: 15px;
+}
+button, input {
+  background: #111c29;
+  border: 1px solid #405367;
+  border-radius: 7px;
+  color: var(--text);
+  padding: 10px 12px;
+  margin: 4px 3px 4px 0;
+  font: inherit;
+}
+input { max-width: 100%; }
+button {
+  cursor: pointer;
+  transition: .2s;
+}
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.out {
+  color: var(--accent);
+  min-height: 26px;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+.demo-label {
+  display: block;
+  color: var(--muted);
+  font: 11px monospace;
+  margin-bottom: 7px;
+}
+.nested-box {
+  border: 1px dashed #496174;
+  padding: 12px;
+  border-radius: 7px;
+  margin: 10px 0;
+}
+.takeaway {
+  border-left: 3px solid var(--accent);
+  background: #111c29;
+  padding: 18px 22px;
+  border-radius: 0 10px 10px 0;
+  margin: 24px 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 45px;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font: 11px monospace;
+}
+@media(max-width:700px) {
+  .grid { grid-template-columns: 1fr; }
+  .top, footer { flex-direction: column; align-items: flex-start; }
+  header { padding-top: 42px; }
+  h1 { letter-spacing: -1px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="./index.html">← WEEK 13.2 HUB</a>
+  <span>WEB PROGRAMMING / REACT ROUTER & NAVIGATION</span>
+</div>
+
+<header>
+  <div class="eyebrow">WEEK 13.2 · TASK PAGE</div>
+  <h1>React Router<br>& Navigation</h1>
+  <p class="intro">Explore how multi-page navigation works in a React single-page application. Learn about routes, links, URL parameters, navigation hooks, nested layouts and search parameters.</p>
+  <div class="meta">
+    <span class="pill">6 LEARNING TOPICS</span>
+    <span class="pill">INTERACTIVE DEMOS</span>
+    <span class="pill">REACT ROUTER</span>
+  </div>
+</header>
+
+<section class="card objectives">
+  <div class="tag">LEARNING OBJECTIVES</div>
+  <h2>What you will learn</h2>
+  <p>By completing this task, you should be able to:</p>
+  <ul>
+    <li>Configure BrowserRouter, Routes and Route.</li>
+    <li>Navigate with Link and NavLink.</li>
+    <li>Read dynamic URL values with useParams.</li>
+    <li>Navigate after an action with useNavigate.</li>
+    <li>Render nested pages with Outlet.</li>
+    <li>Read and update URL query strings with useSearchParams.</li>
+  </ul>
+</section>
+
+<section class="grid">
+
+<article class="card" id="routes">
+  <div class="tag">01 · ROUTE SETUP</div>
+  <h2>Define Application Routes</h2>
+  <p>A route connects a URL path to the React component that should appear on the screen.</p>
+  <pre>&lt;BrowserRouter&gt;
+  &lt;Routes&gt;
+    &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="/courses" element={&lt;Courses /&gt;} /&gt;
+  &lt;/Routes&gt;
+&lt;/BrowserRouter&gt;</pre>
+</article>
+
+<article class="card" id="links">
+  <div class="tag">02 · LINK NAVIGATION</div>
+  <h2>Link and NavLink</h2>
+  <p>Use Link to navigate between routes without reloading the entire document. NavLink can also identify the active route.</p>
+  <pre>&lt;NavLink to="/courses"&gt;
+  Courses
+&lt;/NavLink&gt;</pre>
+  <div class="demo">
+    <span class="demo-label">TRY ROUTE NAVIGATION</span>
+    <button data-route="/">Home</button>
+    <button data-route="/courses">Courses</button>
+    <button data-route="/about">About</button>
+    <p class="out" id="routeOut">Current route: /</p>
+  </div>
+</article>
+
+<article class="card" id="params">
+  <div class="tag">03 · URL PARAMETERS</div>
+  <h2>Read Dynamic Values</h2>
+  <p>Dynamic URL segments allow a page to display information based on a value in the URL. useParams reads that value.</p>
+  <pre>&lt;Route path="/student/:studentId"
+  element={&lt;StudentProfile /&gt;} /&gt;
+
+const { studentId } = useParams();</pre>
+  <div class="demo">
+    <span class="demo-label">ENTER A STUDENT ID</span>
+    <input id="studentId" value="202637594" aria-label="Student ID">
+    <button id="studentBtn">Open Profile</button>
+    <p class="out" id="studentOut">Student ID: 202637594</p>
+  </div>
+</article>
+
+<article class="card" id="navigate">
+  <div class="tag">04 · PROGRAMMATIC NAVIGATION</div>
+  <h2>useNavigate</h2>
+  <p>Navigate programmatically when a user performs an action, such as completing a form or clicking a button.</p>
+  <pre>const navigate = useNavigate();
+
+navigate("/dashboard");</pre>
+  <div class="demo">
+    <span class="demo-label">NAVIGATION ACTION</span>
+    <button id="dashboardBtn">Go to Dashboard →</button>
+    <p class="out" id="navigateOut">Current page: Home</p>
+  </div>
+</article>
+
+<article class="card" id="nested">
+  <div class="tag">05 · NESTED ROUTES & OUTLET</div>
+  <h2>Shared Layouts</h2>
+  <p>Nested routes allow multiple pages to share a parent layout. Outlet displays the matching child page inside that layout.</p>
+  <pre>&lt;Route path="/dashboard" element={&lt;Layout /&gt;}&gt;
+  &lt;Route index element={&lt;Overview /&gt;} /&gt;
+  &lt;Route path="profile" element={&lt;Profile /&gt;} /&gt;
+&lt;/Route&gt;
+
+&lt;nav&gt;Dashboard menu&lt;/nav&gt;
+&lt;Outlet /&gt;</pre>
+  <div class="demo">
+    <span class="demo-label">SIMULATED DASHBOARD LAYOUT</span>
+    <b>Dashboard Navigation</b>
+    <div class="nested-box out" id="outlet">Outlet: Overview page</div>
+    <button data-child="Overview">Overview</button>
+    <button data-child="Profile">Profile</button>
+    <button data-child="Settings">Settings</button>
+  </div>
+</article>
+
+<article class="card" id="search">
+  <div class="tag">06 · SEARCH PARAMETERS</div>
+  <h2>useSearchParams</h2>
+  <p>Query strings store optional information such as search terms and filters directly in the URL.</p>
+  <pre>const [params, setParams] = useSearchParams();
+
+const query = params.get("q");</pre>
+  <div class="demo">
+    <span class="demo-label">TRY A SEARCH QUERY</span>
+    <input id="query" value="react" aria-label="Search query">
+    <button id="searchBtn">Apply Search</button>
+    <p class="out" id="searchOut">Current query: react</p>
+  </div>
+</article>
+
+</section>
+
+<section class="takeaway">
+  <div class="tag">KEY TAKEAWAYS</div>
+  <h2>Routing at a glance</h2>
+  <p>Routes decide what renders, links move between pages, params identify resources, navigate handles actions, Outlet renders nested content and search parameters preserve filters in the URL.</p>
+</section>
+
+<footer>
+  <span>SUSHANT NEUPANE · GACHON UNIVERSITY</span>
+  <a href="./index.html">Back to Week 13.2 ↗</a>
+</footer>
+
+</div>
+
+<script>
+function go(path) {
+  history.pushState({}, "", "#" + path);
+  document.getElementById("routeOut").textContent = "Current route: " + path;
+}
+
+document.querySelectorAll("[data-route]").forEach(button => {
+  button.addEventListener("click", () => go(button.dataset.route));
+});
+
+document.getElementById("studentBtn").addEventListener("click", () => {
+  const id = document.getElementById("studentId").value.trim() || "unknown";
+  go("/student/" + encodeURIComponent(id));
+  document.getElementById("studentOut").textContent = "Student ID: " + id;
+});
+
+document.getElementById("dashboardBtn").addEventListener("click", () => {
+  go("/dashboard");
+  document.getElementById("navigateOut").textContent = "Navigation completed: /dashboard";
+});
+
+document.querySelectorAll("[data-child]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("outlet").textContent = "Outlet: " + button.dataset.child + " child page";
+  });
+});
+
+const queryInput = document.getElementById("query");
+const searchOutput = document.getElementById("searchOut");
+
+function updateSearch() {
+  const query = queryInput.value.trim();
+  const params = new URLSearchParams(location.search);
+
+  if (query) {
+    params.set("q", query);
+  } else {
+    params.delete("q");
+  }
+
+  const search = params.toString();
+  history.replaceState({}, "", (search ? "?" + search : "") + location.hash);
+  searchOutput.textContent = "Current query: " + (query || "(empty)");
+}
+
+document.getElementById("searchBtn").addEventListener("click", updateSearch);
+
+queryInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") updateSearch();
+});
+
+const initialParams = new URLSearchParams(location.search);
+const initialQuery = initialParams.get("q");
+
+if (initialQuery !== null) {
+  queryInput.value = initialQuery;
+  searchOutput.textContent = "Current query: " + (initialQuery || "(empty)");
+}
+
+window.addEventListener("popstate", () => {
+  const route = location.hash.slice(1) || "/";
+  document.getElementById("routeOut").textContent = "Current route: " + route;
+});
+</script>
+</body>
+</html>
