@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 13 React Forms exercise: a controlled bio field with a 200-character limit.">
+<meta name="theme-color" content="#243b53">
+<title>Exercise 1 | Bio Character Limit · Sushant Neupane</title>
+<style>
+:root{--ink:#243b53;--muted:#62758a;--teal:#087f75;--bg:#edf3f5;--line:#d7e2e7;--soft:#e5f2f1;--danger:#b42318}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,Arial,sans-serif}
+.topbar{background:var(--ink);color:#fff}
+.nav{max-width:900px;margin:auto;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:1px}
+.brand span{color:#75d5c5}
+.nav small{color:#d5e2ed;font-size:10px;font-weight:800;letter-spacing:1.3px}
+main{max-width:850px;margin:auto;padding:38px 24px 60px}
+.back{display:inline-block;margin-bottom:22px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--teal);text-decoration:none;font-size:12px;font-weight:800}
+.hero{padding:28px 30px;margin-bottom:20px;border-radius:16px;background:linear-gradient(125deg,#243b53,#326b78);color:#fff}
+.kicker{margin:0 0 8px;color:#a9e4d9;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-1.5px}
+.hero p:last-child{max-width:620px;margin:12px 0 0;color:#e0edf1;font-size:14px}
+.panel{margin:18px 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 10px 26px rgba(36,59,83,.06)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.panel h2{margin:0;font-size:19px}
+.pill{padding:5px 9px;border-radius:20px;background:var(--soft);color:var(--teal);font-size:10px;font-weight:900;letter-spacing:.8px}
+label{display:block;margin-bottom:7px;font-size:13px;font-weight:800}
+textarea{display:block;width:100%;min-height:125px;padding:14px;border:1px solid #c7d5dc;border-radius:10px;background:#fbfdfe;color:var(--ink);font:14px/1.6 inherit;resize:vertical}
+textarea:focus{outline:3px solid #c3e8e1;border-color:var(--teal)}
+.counter-row{display:flex;justify-content:space-between;gap:12px;margin-top:9px}
+.counter{margin:0;color:var(--muted);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.counter.low{color:var(--danger)}
+.counter-note{margin:0;color:var(--muted);font-size:11px}
+.note{margin-top:15px;padding:11px 13px;border-left:4px solid #e6a23c;border-radius:0 8px 8px 0;background:#fff8e9;color:#79521c;font-size:12px}
+.code-panel{padding:0;overflow:hidden}
+.code-head{padding:16px 20px;border-bottom:1px solid var(--line)}
+.code-head h2{margin:0;font-size:17px}
+pre{margin:0;padding:20px;overflow-x:auto;background:#172b3a;color:#e2edf3;font:12px/1.65 ui-monospace,Consolas,monospace}
+.explain{margin-top:18px;padding:17px 19px;border:1px solid var(--line);border-radius:12px;background:#f8fbfc}
+.explain h3{margin:0 0 7px;font-size:14px}
+.explain p{margin:0;color:var(--muted);font-size:12px}
+footer{max-width:850px;margin:auto;padding:0 24px 25px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:600px){main{padding:25px 14px 45px}.nav{padding:14px}.nav small{font-size:8px}.hero{padding:23px 20px}.panel{padding:18px}.panel-head,.counter-row{align-items:flex-start;flex-direction:column;gap:5px}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav"><a class="brand" href="index.html">SUSHANT<span> /</span> WEB LAB</a><small>WEEK 13 · REACT FORMS</small></nav></header>
+<main>
+<a class="back" href="index.html">← Back to Week 13 assignments</a>
+<section class="hero"><p class="kicker">Exercise 01 / Controlled input</p><h1>Bio Field<br>Character Limit</h1><p>Build a controlled textarea that tracks the length of a short biography and prevents input beyond 200 characters.</p></section>
+<section class="panel" aria-labelledby="demo-title">
+<div class="panel-head"><h2 id="demo-title">Try the bio field</h2><span class="pill">LIVE DEMO · 200 CHARACTERS</span></div>
+<label for="bio">Your bio</label>
+<textarea id="bio" rows="4" maxlength="200" placeholder="Write a short introduction about yourself..."></textarea>
+<div class="counter-row"><p class="counter" id="count" aria-live="polite">0 / 200</p><p class="counter-note">The counter turns red when fewer than 20 characters remain.</p></div>
+<div class="note">Tip: The character limit is enforced as you type or paste text into the field.</div>
+</section>
+<section class="panel code-panel" aria-labelledby="code-title">
+<div class="code-head"><h2 id="code-title">React version</h2></div>
+<pre><code>import { useState } from 'react';
+
+function BioField() {
+  const [bio, setBio] = useState('');
+  const MAX = 200;
+  const remaining = MAX - bio.length;
+
+  return (
+    &lt;div&gt;
+      &lt;textarea
+        value={bio}
+        onChange={e =&gt; setBio(e.target.value.slice(0, MAX))}
+        rows={4}
+        placeholder="Your bio"
+      /&gt;
+      &lt;p style={{ color: remaining &lt; 20 ? 'red' : 'gray', fontSize: 13 }}&gt;
+        {bio.length} / {MAX}
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default BioField;</code></pre>
+</section>
+<section class="explain"><h3>What this exercise demonstrates</h3><p>The textarea is controlled by state. Each input change updates the value, while <code>slice(0, MAX)</code> ensures the bio never exceeds 200 characters. The live counter displays the current length and changes colour near the limit.</p></section>
+</main>
+<footer>Sushant Neupane · Gachon University · Web Programming · Week 13</footer>
+<script>
+const MAX = 200;
+const textarea = document.getElementById('bio');
+const count = document.getElementById('count');
+function updateCounter() {
+  const value = textarea.value.slice(0, MAX);
+  if (textarea.value !== value) textarea.value = value;
+  const remaining = MAX - value.length;
+  count.textContent = `${value.length} / ${MAX}`;
+  count.classList.toggle('low', remaining < 20);
+}
+textarea.addEventListener('input', updateCounter);
+updateCounter();
+</script>
+</body>
+</html>
