@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Profile Dashboard</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 35px 15px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #eae8df;
+      color: #27382f;
+      transition: 0.3s;
+    }
+
+    #root {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .page-header h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin: 0;
+      color: #244b39;
+    }
+
+    .profile-card {
+      background: #fffefa;
+      border-radius: 20px;
+      overflow: hidden;
+      max-width: 750px;
+      margin: 25px auto;
+      box-shadow: 0 12px 35px rgba(39,56,47,0.08);
+      border: 1px solid #dedfd5;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .cover {
+      height: 145px;
+      background: linear-gradient(120deg, #254e3c, #668c70);
+      position: relative;
+    }
+
+    .profile-content {
+      padding: 0 35px 35px;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: -55px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fffefa;
+      background: #d9e2d8;
+    }
+
+    .profile-details {
+      padding-top: 12px;
+    }
+
+    .profile-details h2 {
+      font-size: 27px;
+      margin: 8px 0;
+      color: #244b39;
+    }
+
+    .profile-details p {
+      color: #78847a;
+      margin: 5px 0;
+    }
+
+    .status {
+      display: inline-block;
+      background: #e1f2e5;
+      color: #287449;
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .offline {
+      background: #f8e5e3;
+      color: #bd4545;
+    }
+
+    button {
+      background: #315b43;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      background: #477858;
+      transform: translateY(-2px);
+    }
+
+    .delete {
+      background: #b84d4d;
+    }
+
+    .delete:hover {
+      background: #923636;
+    }
+
+    .secondary {
+      background: #e9eee8;
+      color: #315b43;
+    }
+
+    .secondary:hover {
+      background: #d6e3d7;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 25px 0;
+    }
+
+    .section {
+      border-top: 1px solid #e8e9e1;
+      padding: 22px 0;
+    }
+
+    .section h3 {
+      font-size: 16px;
+      margin: 0 0 16px;
+      color: #315b43;
+    }
+
+    .skills {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #eaf1e9;
+      color: #315b43;
+      padding: 8px 12px;
+      border-radius: 7px;
+      margin: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skills button {
+      background: transparent;
+      color: #a33e3e;
+      padding: 0 3px;
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .skills button:hover {
+      background: transparent;
+      color: red;
+      transform: none;
+    }
+
+    input {
+      width: 100%;
+      max-width: 350px;
+      padding: 12px;
+      margin: 7px 4px;
+      border: 1px solid #d8ddd4;
+      border-radius: 8px;
+      background: #f8f9f5;
+      color: #27382f;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #477858;
+      box-shadow: 0 0 0 3px rgba(71,120,88,0.1);
+    }
+
+    .progress {
+      height: 10px;
+      background: #e5e9e2;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, #315b43, #8dbb83);
+      border-radius: 20px;
+      transition: width 0.4s ease;
+    }
+
+    .completion-text {
+      color: #718073;
+      font-size: 13px;
+    }
+
+    .edit-box {
+      background: #f4f6ef;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .edit-box h3 {
+      margin-top: 0;
+    }
+
+    .contact-link {
+      color: #315b43;
+      text-decoration: none;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .dark {
+      background: #151e19;
+      color: #e9eee8;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .dark .page-header h1 {
+      color: #a9d5b2;
+    }
+
+    .dark .profile-card {
+      background: #222e27;
+      border-color: #39483d;
+      color: #e9eee8;
+    }
+
+    .dark .avatar {
+      border-color: #222e27;
+    }
+
+    .dark .profile-details h2,
+    .dark .section h3 {
+      color: #a9d5b2;
+    }
+
+    .dark .profile-details p,
+    .dark .completion-text {
+      color: #a5b3a8;
+    }
+
+    .dark .section {
+      border-color: #39483d;
+    }
+
+    .dark .skills {
+      background: #34483a;
+      color: #c5e6c9;
+    }
+
+    .dark input {
+      background: #2d3a31;
+      color: white;
+      border-color: #4a5c4d;
+    }
+
+    .dark .progress {
+      background: #39483d;
+    }
+
+    .dark .edit-box {
+      background: #2b392f;
+    }
+
+    .dark .secondary {
+      background: #405a46;
+      color: #e5f4e6;
+    }
+
+    .dark .contact-link {
+      color: #a9d5b2;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 600px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      .profile-content {
+        padding: 0 18px 25px;
+      }
+
+      .profile-top {
+        align-items: flex-start;
+      }
+
+      .profile-details h2 {
+        font-size: 23px;
+      }
+
+      .avatar {
+        width: 95px;
+        height: 95px;
+      }
+
+      .page-header h1 {
+        font-size: 24px;
+      }
+
+      input {
+        max-width: 100%;
+        margin: 7px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const { useState } = React;
+
+    function ProfileCard({
+      name,
+      role,
+      email,
+      avatarUrl = 'https://via.placeholder.com/80',
+      onReset
+    }) {
+
+      const [following, setFollowing] = useState(false);
+      const [likes, setLikes] = useState(0);
+      const [online, setOnline] = useState(true);
+      const [showEmail, setShowEmail] = useState(false);
+      const [editing, setEditing] = useState(false);
+
+      const [profileName, setProfileName] = useState(name);
+      const [profileRole, setProfileRole] = useState(role);
+      const [profileEmail, setProfileEmail] = useState(email);
+
+      const [skills, setSkills] = useState([
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
+      ]);
+
+      const [newSkill, setNewSkill] = useState("");
+
+      const completion = [
+        profileName,
+        profileRole,
+        profileEmail,
+        skills.length > 0 ? "skills" : ""
+      ].filter(Boolean).length * 25;
+
+      function addSkill() {
+        if (newSkill.trim() !== "") {
+          setSkills([...skills, newSkill.trim()]);
+          setNewSkill("");
+        }
+      }
+
+      function deleteSkill(index) {
+        setSkills(skills.filter((skill, i) => i !== index));
+      }
+
+      function resetProfile() {
+        setProfileName(name);
+        setProfileRole(role);
+        setProfileEmail(email);
+        setSkills(["HTML", "CSS", "JavaScript", "React"]);
+        setFollowing(false);
+        setLikes(0);
+        setOnline(true);
+        setShowEmail(false);
+        setEditing(false);
+        onReset();
+      }
+
+      return (
+        <div className="profile-card">
+
+          <div className="cover"></div>
+
+          <div className="profile-content">
+
+            <div className="profile-top">
+
+              <img
+                className="avatar"
+                src={avatarUrl}
+                alt={profileName}
+              />
+
+              <span className={online ? "status" : "status offline"}>
+                {online ? "● Online" : "● Offline"}
+              </span>
+
+            </div>
+
+            <div className="profile-details">
+              <h2>{profileName}</h2>
+              <p>{profileRole}</p>
+            </div>
+
+            <div className="profile-actions">
+
+              <button onClick={() => setOnline(!online)}>
+                {online ? "Go Offline" : "Go Online"}
+              </button>
+
+              <button onClick={() => setFollowing(!following)}>
+                {following ? "Following ✓" : "+ Follow"}
+              </button>
+
+              <button className="secondary"
+                onClick={() => setLikes(likes + 1)}>
+                ♥ Like ({likes})
+              </button>
+
+            </div>
+
+            <p>
+              {following
+                ? "Thanks for following my profile!"
+                : "Follow me to stay connected!"}
+            </p>
+
+            <div className="section">
+
+              <h3>✉ Contact Information</h3>
+
+              <button className="secondary"
+                onClick={() => setShowEmail(!showEmail)}>
+                {showEmail ? "Hide Email" : "View Email"}
+              </button>
+
+              {showEmail && (
+                <p>
+                  <a className="contact-link"
+                    href={`mailto:${profileEmail}`}>
+                    {profileEmail}
+                  </a>
+                </p>
+              )}
+
+            </div>
+
+            <div className="section">
+
+              <h3>⌘ Technical Skills</h3>
+
+              <div>
+                {skills.map((skill, index) => (
+                  <span className="skills" key={index}>
+                    {skill}
+
+                    <button
+                      onClick={() => deleteSkill(index)}>
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+
+              <div style={{ marginTop: "15px" }}>
+
+                <input
+                  value={newSkill}
+                  onChange={e => setNewSkill(e.target.value)}
+                  placeholder="Enter a new skill..."
+                />
+
+                <button onClick={addSkill}>
+                  + Add Skill
+                </button>
+
+              </div>
+
+            </div>
+
+            <div className="section">
+
+              <h3>Profile Completion</h3>
+
+              <div className="progress">
+                <div
+                  className="bar"
+                  style={{ width: completion + "%" }}
+                ></div>
+              </div>
+
+              <p className="completion-text">
+                {completion}% of your profile is completed.
+              </p>
+
+            </div>
+
+            <div className="section">
+
+              <button onClick={() => setEditing(!editing)}>
+                {editing ? "Close Editor" : "✎ Edit Profile"}
+              </button>
+
+              {editing && (
+                <div className="edit-box">
+
+                  <h3>Edit Personal Information</h3>
+
+                  <input
+                    value={profileName}
+                    onChange={e => setProfileName(e.target.value)}
+                    placeholder="Enter name"
+                  />
+
+                  <input
+                    value={profileRole}
+                    onChange={e => setProfileRole(e.target.value)}
+                    placeholder="Enter role"
+                  />
+
+                  <input
+                    value={profileEmail}
+                    onChange={e => setProfileEmail(e.target.value)}
+                    placeholder="Enter email"
+                  />
+
+                  <p style={{ color: "#477858", fontSize: "13px" }}>
+                    Changes update automatically!
+                  </p>
+
+                </div>
+              )}
+
+            </div>
+
+            <button className="delete" onClick={resetProfile}>
+              Reset Profile
+            </button>
+
+          </div>
+
+        </div>
+      );
+    }
+
+    function App() {
+
+      const [dark, setDark] = useState(false);
+
+      return (
+        <div className={dark ? "dark" : ""}>
+
+          <div className="page-header">
+
+            <h1>Personal Space.</h1>
+
+            <button onClick={() => setDark(!dark)}>
+              {dark ? "☀️ Light Mode" : "🌙 Dark Mode"}
+            </button>
+
+          </div>
+
+          <ProfileCard
+            name="Sushant Neupane"
+            role="Computer Engineering Student"
+            email="202537254@gachon.ac.kr"
+            avatarUrl="profile.jpg"
+            onReset={() => {}}
+          />
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <App />
+    );
+
+  </script>
+
+</body>
+</html>
