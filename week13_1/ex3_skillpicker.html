@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3 | Skill Picker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #183238;
+      --muted: #60777a;
+      --accent: #087f75;
+      --background: #f1f6f3;
+      --border: #d8e5df;
+      --white: #ffffff;
+    }
+
+    body {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      color: var(--ink);
+      background: var(--background);
+      font-family: Inter, system-ui, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      background: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .back-button:hover {
+      background: #e5f2ec;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #14343a;
+      font-size: 2rem;
+      letter-spacing: -0.8px;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      color: #17454a;
+      font-size: 1.3rem;
+    }
+
+    .lead {
+      margin-top: 0;
+      color: var(--muted);
+    }
+
+    .panel {
+      margin: 1.5rem 0;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 8px 22px rgba(21, 58, 52, 0.06);
+    }
+
+    .counter {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .skill-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #f8fbf9;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .choice:hover {
+      border-color: var(--accent);
+      background: #edf7f2;
+    }
+
+    .choice input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .warning {
+      margin: 0 0 1rem;
+      padding: 10px 13px;
+      border-left: 4px solid #c24135;
+      border-radius: 6px;
+      color: #a52b24;
+      background: #fff1ef;
+      font-weight: 600;
+    }
+
+    .warning[hidden] {
+      display: none;
+    }
+
+    .hint {
+      margin-top: 1.2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      border-radius: 10px;
+      color: #e5e7eb;
+      background: #172b35;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 1.25rem 0.85rem;
+      }
+
+      .skill-list {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-button" href="index.html">← Back to Week 13</a>
+
+  <h1>Skill Picker</h1>
+  <p class="lead">
+    Choose your technical skills from the list below. You can select up to three skills.
+  </p>
+
+  <div class="panel">
+    <p class="counter" id="count">Selected: 0 / 3</p>
+
+    <p class="warning" id="warning" hidden>
+      Please select at most 3 skills.
+    </p>
+
+    <div class="skill-list" id="skills"></div>
+
+    <p class="hint">
+      Select or deselect a checkbox to update your skill count.
+    </p>
+  </div>
+
+  <h2>React Version</h2>
+  <pre><code>import { useState } from 'react';
+
+const SKILLS = [
+  'HTML',
+  'CSS',
+  'JavaScript',
+  'React',
+  'Node.js',
+  'Python'
+];
+
+function SkillPicker() {
+  const [selected, setSelected] = useState([]);
+
+  function toggle(skill, checked) {
+    setSelected(prev =>
+      checked
+        ? [...prev, skill]
+        : prev.filter(s => s !== skill)
+    );
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Selected: {selected.length} / 3&lt;/p&gt;
+
+      {selected.length &gt; 3 && (
+        &lt;p style={{ color: 'red' }}&gt;
+          Please select at most 3 skills.
+        &lt;/p&gt;
+      )}
+
+      {SKILLS.map(skill => (
+        &lt;label key={skill}&gt;
+          &lt;input
+            type="checkbox"
+            checked={selected.includes(skill)}
+            onChange={e => toggle(skill, e.target.checked)}
+          /&gt;
+          {skill}
+        &lt;/label&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export default SkillPicker;</code></pre>
+
+  <footer>
+    Sushant Neupane · Web Programming · Week 13 · React Forms
+  </footer>
+
+  <script>
+    const SKILLS = [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'Node.js',
+      'Python'
+    ];
+
+    let selected = [];
+
+    const skillsContainer = document.getElementById('skills');
+    const countElement = document.getElementById('count');
+    const warningElement = document.getElementById('warning');
+
+    skillsContainer.innerHTML = SKILLS.map(skill => `
+      <label class="choice">
+        <input type="checkbox" value="${skill}">
+        <span>${skill}</span>
+      </label>
+    `).join('');
+
+    function render() {
+      skillsContainer.querySelectorAll('input').forEach(input => {
+        input.checked = selected.includes(input.value);
+      });
+
+      countElement.textContent = `Selected: ${selected.length} / 3`;
+      warningElement.hidden = selected.length <= 3;
+    }
+
+    function toggle(skill, checked) {
+      selected = checked
+        ? [...selected, skill]
+        : selected.filter(item => item !== skill);
+
+      render();
+    }
+
+    skillsContainer.addEventListener('change', event => {
+      if (event.target.type === 'checkbox') {
+        toggle(event.target.value, event.target.checked);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
