@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore public GitHub repositories, programming languages and developer activity.">
+<title>Repository Explorer | Sushant Neupane</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d13;--panel:#111b25;--panel2:#162430;--line:#263846;--muted:#91a4b2;--text:#edf6f5;--lime:#c4f36b;--cyan:#65d9e8;--danger:#ff9292}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 20px;background:radial-gradient(ellipse at 10% 0%,#18313b 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#1a2c24 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+.container{max-width:1150px;margin:auto}
+a{color:var(--cyan)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px}
+.back:hover{color:var(--lime)}
+.hero{padding:45px 0 28px}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,65px);line-height:1.05;letter-spacing:-.055em;margin:12px 0}
+.hero p{color:var(--muted);max-width:600px;margin:14px 0}
+.hero-tag{display:inline-block;margin-top:12px;padding:6px 11px;border:1px solid #526a42;border-radius:30px;color:var(--lime);font-size:11px}
+.search{display:flex;gap:10px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.search input,.filter select{background:#0a121a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:14px;font:inherit;outline:none}
+.search input{flex:1;min-width:0}
+.search input:focus,.filter select:focus{border-color:var(--lime)}
+.search button,.btn{border:0;border-radius:9px;background:var(--lime);color:#10180b;padding:0 22px;font-weight:850;cursor:pointer;transition:.2s}
+.search button:hover,.btn:hover{background:#d6ff8d;transform:translateY(-1px)}
+.search button:disabled{opacity:.6;cursor:wait;transform:none}
+.profile{display:flex;gap:22px;align-items:center;padding:24px;margin-top:22px;background:linear-gradient(120deg,#172a32,#111b25);border:1px solid var(--line);border-radius:16px}
+.profile img{width:88px;height:88px;border-radius:50%;border:3px solid var(--lime);object-fit:cover}
+.profile h2{font-size:23px;margin:0}
+.profile p{margin:4px 0;color:var(--muted);overflow-wrap:anywhere}
+.profile a{text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}
+.stat strong{display:block;font-size:30px;line-height:1.3;color:var(--lime)}
+.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:30px 0 14px}
+.toolbar strong{font-size:17px}
+.filter select{min-width:175px;padding:10px 13px}
+.repo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.repo{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0;transition:.2s}
+.repo:hover{transform:translateY(-4px);border-color:var(--lime);background:var(--panel2)}
+.repo h3{margin:0 0 9px;color:var(--cyan);font-size:17px;overflow-wrap:anywhere}
+.repo p{color:var(--muted);font-size:13px;min-height:42px;margin:0 0 16px;overflow-wrap:anywhere}
+.meta{display:flex;gap:12px;color:var(--muted);font-size:11px;flex-wrap:wrap;margin-top:auto}
+.meta span:first-child{color:var(--lime)}
+.repo a{display:inline-block;margin-top:17px;text-decoration:none;font-size:13px;font-weight:750}
+.repo a:hover{color:var(--lime)}
+.message{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px;background:#101923}
+.error{color:var(--danger);border-color:#704444}
+.loading{color:var(--lime)}
+.footer{margin-top:45px;padding:22px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.footer span:first-child{color:var(--lime)}
+@media(max-width:800px){.repo-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{padding:22px 15px}.search{flex-direction:column}.search button{padding:13px}.stats{grid-template-columns:1fr}.repo-list{grid-template-columns:1fr}.profile{align-items:flex-start;gap:14px;padding:17px}.profile img{width:62px;height:62px}.profile h2{font-size:19px}.toolbar{align-items:flex-start;flex-direction:column}.filter,.filter select{width:100%}.hero{padding-top:35px}}
+</style>
+</head>
+<body>
+<main class="container">
+<a class="back" href="index.html">← Back to Week 14.1 hub</a>
+
+<section class="hero">
+<div class="eyebrow">Project 02 · GitHub API</div>
+<h1>Repository<br><span style="color:var(--lime)">Explorer.</span></h1>
+<p>Explore public repositories, discover programming languages and check developer activity through the GitHub API.</p>
+<span class="hero-tag">LIVE DATA · REACT · REST API</span>
+</section>
+
+<div id="root"></div>
+
+<footer class="footer">
+<span>SUSHANT NEUPANE</span>
+<span>Computer Engineering · Gachon University</span>
+</footer>
+</main>
+
+<script type="text/babel">
+const {useState}=React;
+
+function App(){
+ const [username,setUsername]=useState("syushantu-ops");
+ const [profile,setProfile]=useState(null);
+ const [repos,setRepos]=useState([]);
+ const [language,setLanguage]=useState("All");
+ const [loading,setLoading]=useState(false);
+ const [error,setError]=useState("");
+ const [searched,setSearched]=useState(false);
+
+ async function search(e){
+  e?.preventDefault();
+  const name=username.trim();
+
+  if(!name){
+   setError("Please enter a GitHub username.");
+   return;
+  }
+
+  setLoading(true);
+  setError("");
+  setProfile(null);
+  setRepos([]);
+  setSearched(true);
+  setLanguage("All");
+
+  try{
+   const encoded=encodeURIComponent(name);
+   const [profileResponse,reposResponse]=await Promise.all([
+    fetch("https://api.github.com/users/"+encoded),
+    fetch("https://api.github.com/users/"+encoded+"/repos?sort=updated&per_page=100")
+   ]);
+
+   if(!profileResponse.ok){
+    if(profileResponse.status===404)throw new Error("GitHub user not found. Check the username.");
+    if(profileResponse.status===403)throw new Error("GitHub API rate limit reached. Please try again later.");
+    throw new Error("Unable to load the GitHub profile.");
+   }
+
+   if(!reposResponse.ok){
+    if(reposResponse.status===403)throw new Error("GitHub API rate limit reached. Please try again later.");
+    throw new Error("Unable to load repositories.");
+   }
+
+   const [profileData,repoData]=await Promise.all([
+    profileResponse.json(),
+    reposResponse.json()
+   ]);
+
+   setProfile(profileData);
+   setRepos(Array.isArray(repoData)?repoData:[]);
+  }catch(err){
+   setError(err.message||"Something went wrong. Please try again.");
+  }finally{
+   setLoading(false);
+  }
+ }
+
+ const languages=[...new Set(repos.map(repo=>repo.language).filter(Boolean))].sort();
+ const visible=repos.filter(repo=>language==="All"||repo.language===language);
+ const stars=repos.reduce((total,repo)=>total+(repo.stargazers_count||0),0);
+ const forks=repos.reduce((total,repo)=>total+(repo.forks_count||0),0);
+
+ return <>
+  <form className="search" onSubmit={search}>
+   <input
+    aria-label="GitHub username"
+    value={username}
+    onChange={e=>setUsername(e.target.value)}
+    placeholder="Enter a GitHub username"
+   />
+   <button type="submit" disabled={loading}>
+    {loading?"Searching...":"Explore GitHub →"}
+   </button>
+  </form>
+
+  {loading&&<p className="message loading" role="status">Connecting to GitHub and retrieving data...</p>}
+
+  {error&&<p className="message error" role="alert">{error}</p>}
+
+  {profile&&<>
+   <section className="profile">
+    <img src={profile.avatar_url} alt={profile.login+" avatar"}/>
+    <div>
+     <h2>{profile.name||profile.login}</h2>
+     <p>@{profile.login} · {profile.bio||"No public bio available."}</p>
+     <p>{profile.location||"Location not listed"} · <a href={profile.html_url} target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></p>
+    </div>
+   </section>
+
+   <section className="stats">
+    <div className="stat">
+     <strong>{repos.length}</strong>
+     <span>Repositories loaded</span>
+    </div>
+    <div className="stat">
+     <strong>{stars}</strong>
+     <span>Total repository stars</span>
+    </div>
+    <div className="stat">
+     <strong>{languages.length}</strong>
+     <span>Programming languages</span>
+    </div>
+   </section>
+
+   <div className="toolbar">
+    <strong>Public repositories ({visible.length})</strong>
+    <label className="filter">
+     <select aria-label="Filter repositories by language" value={language} onChange={e=>setLanguage(e.target.value)}>
+      <option value="All">All languages</option>
+      {languages.map(item=><option key={item} value={item}>{item}</option>)}
+     </select>
+    </label>
+   </div>
+
+   {visible.length?
+    <section className="repo-list">
+     {visible.map(repo=><article className="repo" key={repo.id}>
+      <h3>◇ {repo.name}</h3>
+      <p>{repo.description||"No description provided for this repository."}</p>
+      <div className="meta">
+       <span>★ {repo.stargazers_count}</span>
+       <span>⑂ {repo.forks_count}</span>
+       <span>{repo.language||"Unspecified"}</span>
+       <span>Updated {new Date(repo.updated_at).toLocaleDateString()}</span>
+      </div>
+      <a href={repo.html_url} target="_blank" rel="noopener noreferrer">View repository ↗</a>
+     </article>)}
+    </section>
+    :<p className="message">No repositories match the selected language.</p>
+   }
+  </>}
+
+  {!loading&&!error&&!profile&&searched&&
+   <p className="message">No profile data is available.</p>
+  }
+ </>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
