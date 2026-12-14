@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Products</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101321;
+      color: #f1f0fa;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 35px auto;
+    }
+
+    header {
+      margin-bottom: 40px;
+      border-left: 4px solid #a78bfa;
+      padding-left: 20px;
+    }
+
+    header .tag {
+      color: #a78bfa;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    header p {
+      color: #9296aa;
+      font-size: 15px;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #1c2032;
+      padding: 28px 23px;
+      border-radius: 15px;
+      border: 1px solid #30354c;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #a78bfa;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .product-icon {
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #302b4a;
+      border-radius: 13px;
+      font-size: 27px;
+      margin-bottom: 24px;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      color: #f4f1ff;
+    }
+
+    .price {
+      font-size: 25px;
+      font-weight: bold;
+      color: #b9a4ff;
+      margin-bottom: 15px;
+    }
+
+    .stars {
+      color: #f4bd67;
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+
+    .rating {
+      color: #9296aa;
+      font-size: 13px;
+      margin-top: 7px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #30354c;
+      margin: 22px 0;
+    }
+
+    .stock {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .in-stock {
+      background: #203e36;
+      color: #83d9ae;
+    }
+
+    .out-of-stock {
+      background: #492b35;
+      color: #f19aab;
+    }
+
+    .sold-out {
+      opacity: 0.75;
+    }
+
+    .product-number {
+      color: #747990;
+      font-size: 11px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 45px;
+      color: #666c82;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 750px) {
+      .product-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 14px;
+      }
+
+      .container {
+        margin: 20px auto;
+      }
+
+      header h1 {
+        font-size: 30px;
+      }
+
+      .product-list {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    function Stars({ rating }) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5 ? 1 : 0;
+      const empty = 5 - full - half;
+
+      return (
+        <span className="stars" aria-hidden="true">
+          {'★'.repeat(full)}
+          {half ? '½' : ''}
+          {'☆'.repeat(empty)}
+        </span>
+      );
+    }
+
+    function ProductCard({ name, price, rating, inStock, icon, number }) {
+      return (
+        <div className={
+          inStock
+            ? 'card product-card'
+            : 'card product-card sold-out'
+        }>
+
+          <div className="product-number">
+            PRODUCT / {number}
+          </div>
+
+          <div className="product-icon">
+            {icon}
+          </div>
+
+          <h3>{name}</h3>
+
+          <p className="price">
+            {price.toLocaleString('ko-KR')}원
+          </p>
+
+          <Stars rating={rating} />
+
+          <p className="rating">
+            {rating} / 5 stars
+          </p>
+
+          <div className="divider"></div>
+
+          <p className={
+            inStock
+              ? 'stock in-stock'
+              : 'stock out-of-stock'
+          }>
+            {inStock ? '● IN STOCK' : '● OUT OF STOCK'}
+          </p>
+
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="container">
+
+          <header>
+            <div className="tag">Digital Store / Collection</div>
+
+            <h1>My Products.</h1>
+
+            <p>
+              Discover our collection of everyday essentials.
+              Quality products, carefully selected.
+            </p>
+          </header>
+
+          <div className="product-list">
+
+            <ProductCard
+              number="001"
+              icon="🎧"
+              name="Wireless Earbuds"
+              price={89000}
+              rating={4.5}
+              inStock={true}
+            />
+
+            <ProductCard
+              number="002"
+              icon="⌨️"
+              name="Mechanical Keyboard"
+              price={129000}
+              rating={4}
+              inStock={true}
+            />
+
+            <ProductCard
+              number="003"
+              icon="🔌"
+              name="USB-C Hub"
+              price={45000}
+              rating={3.5}
+              inStock={false}
+            />
+
+          </div>
+
+          <div className="footer">
+            MY PRODUCTS · REACT 18
+          </div>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(
+      document.getElementById('root')
+    ).render(<App />);
+
+  </script>
+</body>
+</html>
