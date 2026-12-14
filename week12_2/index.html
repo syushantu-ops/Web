@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 12.2 React Effects assignments by Sushant Neupane.">
+<meta name="theme-color" content="#172554">
+<title>Week 12.2 | React Effects Studio · Sushant Neupane</title>
+<style>
+:root{--dark:#172554;--blue:#2563eb;--cyan:#06b6d4;--ink:#172033;--muted:#64748b;--line:#dbe4ef;--bg:#f1f5f9;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}
+a{color:inherit}
+header{background:var(--dark);color:#fff}
+.nav{max-width:1080px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:1.2px}
+.brand span{color:#67e8f9}
+.nav small{color:#cbd5e1;font-size:10px;letter-spacing:1.5px;font-weight:700}
+main{max-width:1080px;margin:auto;padding:55px 24px 65px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:25px;margin-bottom:35px}
+.eyebrow{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{margin:0;color:var(--dark);font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-3px}
+h1 span{color:var(--blue)}
+.intro{max-width:650px;margin:17px 0 0;color:var(--muted)}
+.stamp{display:grid;place-items:center;width:112px;height:112px;border:1px solid #bfdbfe;border-radius:28px;background:#dbeafe;color:var(--dark);font-weight:900;font-size:27px;transform:rotate(5deg)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px}
+.section-head h2{margin:0;color:var(--dark);font-size:18px}
+.count{padding:6px 10px;border-radius:20px;background:#dbeafe;color:#1d4ed8;font-size:10px;font-weight:900;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.task{position:relative;display:flex;flex-direction:column;min-height:185px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.task:hover{transform:translateY(-4px);border-color:#93c5fd;box-shadow:0 15px 28px rgba(23,37,84,.09)}
+.task:focus-visible,.all:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.task-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:1.2px}
+.arrow{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#eff6ff;color:var(--blue);font-weight:900}
+.task h3{margin:13px 0 5px;color:var(--dark);font-size:20px}
+.task p{margin:0;color:var(--muted);font-size:13px}
+.open{margin-top:auto;padding-top:17px;color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.5px}
+.all{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:13px 18px;border-radius:8px;background:var(--dark);color:#fff;text-decoration:none;font-size:12px;font-weight:900}
+.all:hover{background:var(--blue)}
+footer{max-width:1080px;margin:auto;padding:0 24px 25px;color:var(--muted);font-size:11px}
+@media(max-width:650px){main{padding:38px 16px 48px}.nav{padding:15px 16px}.nav small{font-size:9px}.hero{grid-template-columns:1fr}.stamp{display:none}.grid{grid-template-columns:1fr}.task{min-height:165px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a class="brand" href="../index.html">SUSHANT<span> /</span> WEB LAB</a><small>WEEK 12.2 · ASSIGNMENT DIRECTORY</small></nav></header>
+<main>
+<section class="hero">
+<div>
+<p class="eyebrow">Web Programming / React Effects</p>
+<h1>Week 12.2<br><span>Explore the Lab.</span></h1>
+<p class="intro">Five hands-on exercises covering API requests, browser events, React effects and interval cleanup. Select an exercise to jump directly to it.</p>
+</div>
+<div class="stamp" aria-hidden="true">12.2</div>
+</section>
+<div class="section-head"><h2>Assignment directory</h2><span class="count">05 EXERCISES</span></div>
+<section class="grid" aria-label="Week 12.2 assignments">
+<a class="task" href="task2.html#github"><div class="task-top"><span class="tag">EXERCISE 01 · API FETCH</span><span class="arrow">↗</span></div><h3>GitHub User Lookup</h3><p>Search a GitHub username and view public profile details, repositories and followers.</p><span class="open">VIEW EXERCISE →</span></a>
+<a class="task" href="task2.html#weather"><div class="task-top"><span class="tag">EXERCISE 02 · LIVE DATA</span><span class="arrow">↗</span></div><h3>Weather Dashboard</h3><p>Retrieve current weather conditions, including temperature, humidity and wind speed.</p><span class="open">VIEW EXERCISE →</span></a>
+<a class="task" href="task2.html#title"><div class="task-top"><span class="tag">EXERCISE 03 · REACT EFFECT</span><span class="arrow">↗</span></div><h3>Live Title Editor</h3><p>Change the browser tab title while typing and restore the previous title during cleanup.</p><span class="open">VIEW EXERCISE →</span></a>
+<a class="task" href="task2.html#user"><div class="task-top"><span class="tag">EXERCISE 04 · COMPONENT MOUNT</span><span class="arrow">↗</span></div><h3>User Profile API</h3><p>Fetch and display a sample user profile automatically when the component loads.</p><span class="open">VIEW EXERCISE →</span></a>
+<a class="task" href="task2.html#stopwatch"><div class="task-top"><span class="tag">EXERCISE 05 · CLEANUP</span><span class="arrow">↗</span></div><h3>Stopwatch</h3><p>Start, pause and reset a stopwatch while managing its interval with effect cleanup.</p><span class="open">VIEW EXERCISE →</span></a>
+</section>
+<a class="all" href="task2.html">Open complete React Effects lab <span>→</span></a>
+</main>
+<footer>Sushant Neupane · Gachon University · Web Programming</footer>
+</body>
+</html>
