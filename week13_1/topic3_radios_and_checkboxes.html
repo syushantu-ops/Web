@@ -1,0 +1,354 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 03 | Checkboxes & Radio Buttons</title>
+<style>
+:root {
+  --bg: #0d1724;
+  --panel: #162638;
+  --panel-light: #1d3246;
+  --text: #e8f1f8;
+  --muted: #9aafc1;
+  --accent: #32c5b0;
+  --line: #294257;
+  --code: #0a1420;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 22px;
+  color: var(--text);
+  background: var(--bg);
+  font: 15px/1.7 system-ui, sans-serif;
+}
+a {
+  color: var(--accent);
+}
+.back {
+  display: inline-block;
+  margin-bottom: 25px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--panel);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.back:hover {
+  background: var(--panel-light);
+}
+header {
+  margin-bottom: 25px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #172d40, #102333);
+}
+.tag {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 8px 0;
+  font-size: clamp(27px, 5vw, 38px);
+  letter-spacing: -1px;
+}
+h2 {
+  margin: 30px 0 12px;
+  font-size: 21px;
+}
+h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 17px;
+}
+.lead {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+}
+.panel {
+  margin: 18px 0;
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+}
+.section {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section:last-child {
+  border-bottom: 0;
+}
+.section p {
+  color: var(--muted);
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 14px 7px 0;
+  color: var(--text);
+  cursor: pointer;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.state {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--code);
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 12px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: #b9d9e9;
+  background: var(--code);
+  overflow-x: auto;
+  font: 13px/1.7 Consolas, monospace;
+}
+code {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+}
+.note {
+  margin-top: 18px;
+  padding: 13px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  background: #102b32;
+}
+footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  body {
+    padding: 20px 14px;
+  }
+  header, .panel {
+    padding: 19px;
+  }
+  pre {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+<body>
+
+<a class="back" href="task-page.html">← Back to Week 13</a>
+
+<header>
+  <div class="tag">Week 13 · Topic 03</div>
+  <h1>Checkboxes & Radio Buttons</h1>
+  <p class="lead">Learn how to manage boolean values, multiple selections, and single-choice inputs using state.</p>
+</header>
+
+<div class="panel">
+  <div class="section">
+    <h3>01 / Single Checkbox</h3>
+    <p>A single checkbox uses boolean state to represent true or false.</p>
+    <label class="choice">
+      <input type="checkbox" id="terms">
+      I agree to the Terms and Conditions
+    </label>
+    <div>agreedToTerms = <code class="state" id="terms-state"></code></div>
+  </div>
+
+  <div class="section">
+    <h3>02 / Multiple Checkboxes</h3>
+    <p>Select multiple programming skills. The selected values are stored in an array.</p>
+    <div id="skills"></div>
+    <div>selected = <code class="state" id="skills-state"></code></div>
+  </div>
+
+  <div class="section">
+    <h3>03 / Radio Buttons</h3>
+    <p>Choose one academic year. Radio buttons share the same name attribute.</p>
+    <div id="years"></div>
+    <div>year = <code class="state" id="year-state"></code></div>
+  </div>
+</div>
+
+<h2>React Implementation</h2>
+<div class="panel">
+  <p class="lead">The following example demonstrates the same three input types using React's useState hook.</p>
+  <pre><code>import { useState } from 'react';
+
+function TermsCheckbox() {
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+
+  return (
+    &lt;label&gt;
+      &lt;input
+        type="checkbox"
+        checked={agreedToTerms}
+        onChange={e => setAgreedToTerms(e.target.checked)}
+      /&gt;
+      I agree to the Terms and Conditions
+    &lt;/label&gt;
+  );
+}
+
+function SkillCheckboxes() {
+  const skills = ['HTML', 'CSS', 'JavaScript', 'React'];
+  const [selected, setSelected] = useState([]);
+
+  function handleSkill(skill, checked) {
+    if (checked) {
+      setSelected(prev => [...prev, skill]);
+    } else {
+      setSelected(prev => prev.filter(s => s !== skill));
+    }
+  }
+
+  return (
+    &lt;div&gt;
+      {skills.map(skill => (
+        &lt;label key={skill}&gt;
+          &lt;input
+            type="checkbox"
+            checked={selected.includes(skill)}
+            onChange={e => handleSkill(skill, e.target.checked)}
+          /&gt;
+          {skill}
+        &lt;/label&gt;
+      ))}
+      &lt;p&gt;Selected: {selected.join(', ')}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function YearRadios() {
+  const [year, setYear] = useState('1');
+
+  return (
+    &lt;div&gt;
+      {['1', '2', '3', '4'].map(y => (
+        &lt;label key={y}&gt;
+          &lt;input
+            type="radio"
+            name="year"
+            value={y}
+            checked={year === y}
+            onChange={e => setYear(e.target.value)}
+          /&gt;
+          Year {y}
+        &lt;/label&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export { TermsCheckbox, SkillCheckboxes, YearRadios };</code></pre>
+</div>
+
+<div class="note">
+  <strong>Key concept:</strong> Use <code>checked</code> to control checkbox and radio inputs. Use <code>e.target.checked</code> for boolean values and arrays for multiple selections.
+</div>
+
+<footer>
+  Sushant Neupane · Web Programming · Week 13 · React Forms
+</footer>
+
+<script>
+let agreedToTerms = false;
+const terms = document.getElementById('terms');
+
+function renderTerms() {
+  terms.checked = agreedToTerms;
+  document.getElementById('terms-state').textContent = String(agreedToTerms);
+}
+
+terms.addEventListener('change', e => {
+  agreedToTerms = e.target.checked;
+  renderTerms();
+});
+
+renderTerms();
+
+const skills = ['HTML', 'CSS', 'JavaScript', 'React'];
+let selected = [];
+
+const skillsBox = document.getElementById('skills');
+
+skillsBox.innerHTML = skills.map(skill =>
+  `<label class="choice"><input type="checkbox" value="${skill}"> ${skill}</label>`
+).join('');
+
+function renderSkills() {
+  skillsBox.querySelectorAll('input').forEach(box => {
+    box.checked = selected.includes(box.value);
+  });
+
+  document.getElementById('skills-state').textContent = JSON.stringify(selected);
+}
+
+skillsBox.addEventListener('change', e => {
+  const skill = e.target.value;
+
+  selected = e.target.checked
+    ? [...selected, skill]
+    : selected.filter(s => s !== skill);
+
+  renderSkills();
+});
+
+renderSkills();
+
+let year = '1';
+const yearsBox = document.getElementById('years');
+
+yearsBox.innerHTML = ['1', '2', '3', '4'].map(y =>
+  `<label class="choice"><input type="radio" name="year" value="${y}"> Year ${y}</label>`
+).join('');
+
+function renderYear() {
+  yearsBox.querySelectorAll('input').forEach(radio => {
+    radio.checked = year === radio.value;
+  });
+
+  document.getElementById('year-state').textContent = JSON.stringify(year);
+}
+
+yearsBox.addEventListener('change', e => {
+  year = e.target.value;
+  renderYear();
+});
+
+renderYear();
+</script>
+
+</body>
+</html>
