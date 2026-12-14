@@ -1,0 +1,425 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 05 | Form Validation</title>
+<style>
+:root {
+  --bg: #0d1724;
+  --panel: #162638;
+  --panel-light: #1d3246;
+  --text: #e8f1f8;
+  --muted: #9aafc1;
+  --accent: #32c5b0;
+  --line: #294257;
+  --code: #0a1420;
+  --danger: #ff7777;
+  --success: #62dba5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 22px;
+  color: var(--text);
+  background: var(--bg);
+  font: 15px/1.7 system-ui, sans-serif;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 25px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--panel);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.back:hover {
+  background: var(--panel-light);
+}
+header {
+  margin-bottom: 25px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #172d40, #102333);
+}
+.tag {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 8px 0;
+  font-size: clamp(27px, 5vw, 38px);
+  letter-spacing: -1px;
+}
+h2 {
+  margin: 30px 0 12px;
+  font-size: 21px;
+}
+h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 17px;
+}
+.lead {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+}
+.panel {
+  margin: 18px 0;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+}
+.field {
+  margin-bottom: 21px;
+}
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+.control {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  color: var(--text);
+  background: var(--code);
+  font: inherit;
+  transition: .2s;
+}
+.control::placeholder {
+  color: #71869a;
+}
+.control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #32c5b022;
+}
+.control.invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px #ff777722;
+}
+.error {
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 700;
+}
+button {
+  padding: 11px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: #071b20;
+  background: var(--accent);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+button:hover {
+  background: #55d9c5;
+  transform: translateY(-1px);
+}
+.success {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #287c5c;
+  border-radius: 9px;
+  color: var(--success);
+  background: #10352c;
+  font-weight: 700;
+}
+.success[hidden],
+.error[hidden] {
+  display: none;
+}
+.note {
+  margin-top: 18px;
+  padding: 14px 17px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  background: #102b32;
+}
+.note strong {
+  color: var(--accent);
+}
+pre {
+  margin: 12px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: #b9d9e9;
+  background: var(--code);
+  overflow-x: auto;
+  font: 13px/1.7 Consolas, monospace;
+}
+code {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+}
+footer {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  body {
+    padding: 20px 14px;
+  }
+  header, .panel {
+    padding: 19px;
+  }
+  pre {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+<body>
+
+<a class="back" href="task-page.html">← Back to Week 13</a>
+
+<header>
+  <div class="tag">Week 13 · Topic 05</div>
+  <h1>Form Validation</h1>
+  <p class="lead">Build reliable forms by checking user input, displaying helpful error messages, and updating validation states as users type.</p>
+</header>
+
+<div class="panel">
+  <h3>Create Your Account</h3>
+  <p class="lead">Complete the fields below. Try submitting an empty form or entering an invalid email address.</p>
+
+  <form id="signup" novalidate>
+    <div class="field">
+      <label for="signup-email">Email Address</label>
+      <input class="control" id="signup-email" name="email" type="email" placeholder="example@email.com" autocomplete="email">
+      <p class="error" id="email-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="signup-password">Password</label>
+      <input class="control" id="signup-password" name="password" type="password" placeholder="Enter your password" autocomplete="new-password">
+      <p class="error" id="password-error" hidden></p>
+      <p class="lead">Password must contain at least 8 characters.</p>
+    </div>
+
+    <button type="submit">Create Account →</button>
+  </form>
+
+  <div class="success" id="success" role="status" hidden>
+    <span>✓ Account created successfully!</span>
+    <p>Your form has passed all validation checks.</p>
+  </div>
+</div>
+
+<div class="note">
+  <strong>How it works:</strong> Validation checks the form when submitted. Errors are stored in an object using field names as keys. When a user edits a field, its previous error is cleared.
+</div>
+
+<h2>React Implementation</h2>
+
+<div class="panel">
+  <p class="lead">The React version uses two state objects: one for form values and another for validation errors.</p>
+
+  <pre><code>import { useState } from 'react';
+
+function SignupForm() {
+  const [form, setForm] = useState({
+    email: '',
+    password: ''
+  });
+
+  const [errors, setErrors] = useState({});
+
+  function validate() {
+    const e = {};
+
+    if (!form.email) {
+      e.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(form.email)) {
+      e.email = 'Enter a valid email address';
+    }
+
+    if (!form.password) {
+      e.password = 'Password is required';
+    } else if (form.password.length &lt; 8) {
+      e.password = 'Password must be at least 8 characters';
+    }
+
+    return e;
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+
+    setForm(prev => ({
+      ...prev,
+      [name]: value
+    }));
+
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const newErrors = validate();
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    alert('Account created!');
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;div&gt;
+        &lt;input
+          name="email"
+          value={form.email}
+          onChange={handleChange}
+          type="email"
+          placeholder="Email"
+          style={{ borderColor: errors.email ? 'red' : '' }}
+        /&gt;
+        {errors.email && &lt;p&gt;{errors.email}&lt;/p&gt;}
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;input
+          name="password"
+          value={form.password}
+          onChange={handleChange}
+          type="password"
+          placeholder="Password"
+          style={{ borderColor: errors.password ? 'red' : '' }}
+        /&gt;
+        {errors.password && &lt;p&gt;{errors.password}&lt;/p&gt;}
+      &lt;/div&gt;
+
+      &lt;button type="submit"&gt;Create Account&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default SignupForm;</code></pre>
+</div>
+
+<footer>
+  Sushant Neupane · Web Programming · Week 13 · React Forms
+</footer>
+
+<script>
+let form = {
+  email: '',
+  password: ''
+};
+
+let errors = {};
+
+const formEl = document.getElementById('signup');
+const successEl = document.getElementById('success');
+
+function validate() {
+  const e = {};
+
+  if (!form.email.trim()) {
+    e.email = 'Email is required';
+  } else if (!/\S+@\S+\.\S+/.test(form.email)) {
+    e.email = 'Enter a valid email address';
+  }
+
+  if (!form.password) {
+    e.password = 'Password is required';
+  } else if (form.password.length < 8) {
+    e.password = 'Password must be at least 8 characters';
+  }
+
+  return e;
+}
+
+function renderErrors() {
+  ['email', 'password'].forEach(name => {
+    const message = errors[name] || '';
+    const errorEl = document.getElementById(`${name}-error`);
+    const input = formEl.elements[name];
+
+    errorEl.textContent = message;
+    errorEl.hidden = !message;
+    input.classList.toggle('invalid', Boolean(message));
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+  });
+}
+
+formEl.addEventListener('input', e => {
+  const { name, value } = e.target;
+
+  if (!Object.hasOwn(form, name)) return;
+
+  form = {
+    ...form,
+    [name]: value
+  };
+
+  successEl.hidden = true;
+
+  if (errors[name]) {
+    errors = {
+      ...errors,
+      [name]: ''
+    };
+
+    renderErrors();
+  }
+});
+
+formEl.addEventListener('submit', e => {
+  e.preventDefault();
+
+  errors = validate();
+  renderErrors();
+
+  if (Object.keys(errors).length > 0) {
+    successEl.hidden = true;
+
+    const firstInvalid = formEl.querySelector('.invalid');
+    if (firstInvalid) firstInvalid.focus();
+
+    return;
+  }
+
+  successEl.hidden = false;
+});
+
+</script>
+
+</body>
+</html>
